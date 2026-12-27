@@ -432,8 +432,10 @@ def startup():
  init_db()
  # Ensure course tables exist before adding the complete CEFR learning paths.
  init_academy_tables()
- from .curriculum_expansion import seed_expanded_curriculum
- seed_expanded_curriculum(DB_PATH)
+ from .auth_hardening import initialize_auth_schema
+ from .curriculum_quality import initialize_curriculum_quality
+ initialize_auth_schema(DB_PATH)
+ initialize_curriculum_quality(DB_PATH)
  # Optional first-admin bootstrap: configure all three variables in the deployment environment.
  # No default credentials are created.
  admin_name=os.getenv("LUCKY_ADMIN_NAME")
@@ -497,28 +499,7 @@ def service_worker():
 def health(): return {"status":"ok","service":"vanelle-academy-api"}
 @app.get("/api/languages")
 def languages(): return {"items":LANGUAGES,"note":"Catalogue initial; les langues listées ne garantissent pas un cours complet vérifié."}
-@app.post("/api/auth/register",status_code=201)
-def register(payload:RegisterIn):
- with db_session() as db:
-  try:
-   cur=db.execute("INSERT INTO users(full_name,username,password_hash,role) VALUES(?,?,?,'student')",(payload.full_name.strip(),payload.username.lower(),password_hash(payload.password)))
-   uid=cur.lastrowid
-  except sqlite3.IntegrityError: raise HTTPException(409,"Nom d'utilisateur déjà utilisé")
-  token=secrets.token_urlsafe(32)
-  db.execute("INSERT INTO sessions(token_hash,user_id) VALUES(?,?)",(digest_token(token),uid))
- return {"access_token":token,"token_type":"bearer","expires_in":604800,"user":{"id":uid,"full_name":payload.full_name.strip(),"username":payload.username.lower(),"role":"student"}}
-@app.post("/api/auth/login")
-def login(payload:LoginIn):
- with db_session() as db:
-  row=db.execute("SELECT * FROM users WHERE username=?",(payload.username.lower(),)).fetchone()
-  if not row or not verify_password(payload.password,row["password_hash"]): raise HTTPException(401,"Identifiants incorrects")
-  token=secrets.token_urlsafe(32); db.execute("INSERT INTO sessions(token_hash,user_id) VALUES(?,?)",(digest_token(token),row["id"]))
- return {"access_token":token,"token_type":"bearer","user":{"id":row["id"],"full_name":row["full_name"],"username":row["username"],"role":row["role"]}}
-@app.post("/api/auth/logout")
-def logout(user=Depends(current_user),authorization:str=Header(...)):
- token=authorization[7:].strip()
- with db_session() as db: db.execute("DELETE FROM sessions WHERE token_hash=?",(digest_token(token),))
- return {"ok":True}
+# Authentication endpoints are provided by auth_hardening.py.
 @app.get("/api/me")
 def me(user=Depends(current_user)): return user
 @app.post("/api/admin/users/{user_id}/role")
@@ -837,7 +818,7 @@ def is_class_member(db,class_id,user):
 @app.get("/api/courses")
 def list_courses(language_code:Optional[str]=None,level:Optional[str]=None):
  with db_session() as db:
-  sql="SELECT * FROM courses WHERE published=1"; args=[]
+  sql="SELECT * FROM courses WHERE published=1 AND review_status='approved'"; args=[]
   if language_code: sql+=" AND language_code=?"; args.append(language_code)
   if level: sql+=" AND level=?"; args.append(level)
   rows=db.execute(sql+" ORDER BY language_code,level",args).fetchall()
@@ -845,7 +826,7 @@ def list_courses(language_code:Optional[str]=None,level:Optional[str]=None):
 @app.get("/api/courses/{course_id}")
 def course_detail(course_id:int):
  with db_session() as db:
-  course=db.execute("SELECT * FROM courses WHERE id=? AND published=1",(course_id,)).fetchone()
+  course=db.execute("SELECT * FROM courses WHERE id=? AND published=1 AND review_status='approved'",(course_id,)).fetchone()
   if not course: raise HTTPException(404,"Cours introuvable")
   lessons=db.execute("SELECT id,title,body,exercise,answer,position FROM lessons WHERE course_id=? ORDER BY position",(course_id,)).fetchall()
  return {"course":dict(course),"lessons":[dict(x) for x in lessons]}
@@ -1127,3 +1108,8 @@ def service_worker():
 # Adaptive language exercises and source-aware exam preparation.
 from .pedagogy import router as pedagogy_router
 app.include_router(pedagogy_router)
+
+from .auth_hardening import router as auth_hardening_router
+from .curriculum_quality import router as curriculum_quality_router
+app.include_router(auth_hardening_router)
+app.include_router(curriculum_quality_router)
