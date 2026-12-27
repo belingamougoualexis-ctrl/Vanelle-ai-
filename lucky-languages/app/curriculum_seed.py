@@ -10,6 +10,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DATA_FILE = BASE / "curriculum_seed.json"
+EXPANSION_FILE = BASE / "curriculum_cefr_expansion.json"
 SCENE_META = {
     "classroom": {"name": "La salle de classe", "setting": "Classroom", "mission": "Meet a classmate and find the learning materials.", "features": ["teacher", "desk", "board", "books"]},
     "cafe": {"name": "Le café", "setting": "Café", "mission": "Order a drink and a meal politely.", "features": ["counter", "tables", "menu", "cups"]},
@@ -21,7 +22,7 @@ SCENE_META = {
 
 def seed_curriculum(db_path: str | Path | None = None) -> dict:
     path = Path(db_path or os.getenv("LUCKY_DB_PATH", BASE / "lucky.db"))
-    records = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    records = json.loads(DATA_FILE.read_text(encoding="utf-8")) + json.loads(EXPANSION_FILE.read_text(encoding="utf-8"))
     db = sqlite3.connect(path, timeout=30)
     db.row_factory = sqlite3.Row
     created_courses = created_lessons = 0
