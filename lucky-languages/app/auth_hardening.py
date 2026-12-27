@@ -150,6 +150,8 @@ def record_failure(db, key):
 @router.post("/register", status_code=201)
 def register(payload: RegisterPayload):
     email = payload.email
+    if os.getenv("REQUIRE_EMAIL_VERIFICATION", "false").lower() == "true" and not email:
+        raise HTTPException(422, "Une adresse e-mail est obligatoire pour créer un compte.")
     if email and not all(os.getenv(k) for k in ("SMTP_HOST", "SMTP_USERNAME", "SMTP_PASSWORD", "MAIL_FROM", "APP_PUBLIC_URL")):
         raise HTTPException(503, "Configurez le service e-mail et APP_PUBLIC_URL avant l’inscription par e-mail.")
     db = connect()
@@ -190,6 +192,8 @@ def login(payload: LoginPayload, request: Request):
         if row["email"] and not row["email_verified"]:
             raise HTTPException(403, "Vérifiez votre adresse e-mail avant de vous connecter.")
         db.execute("DELETE FROM auth_login_attempts WHERE identity=?", (key,))
+        if len(row["password_hash"].split("$")) == 2:
+            db.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(payload.password), row["id"]))
         token = issue_session(db, row["id"])
         db.commit()
         return {"access_token": token, "token_type": "bearer", "expires_in": 604800, "user": {"id": row["id"], "full_name": row["full_name"], "username": row["username"], "role": row["role"], "email_verified": bool(row["email_verified"])}}
@@ -204,7 +208,7 @@ def verify_email(token: str):
         if not row or row["consumed_at"] or datetime.fromisoformat(row["expires_at"]) <= now_utc():
             raise HTTPException(400, "Lien de vérification invalide ou expiré.")
         db.execute("UPDATE users SET email_verified=1 WHERE id=?", (row["user_id"],))
-        db.execute("UPDATE email_verification_tokens SET consumed_at=? WHERE token_hash=?", (now_utc().isoformat(), digest(token)))
+        db.execute("DELETE FROM email_verification_tokens WHERE user_id=?", (row["user_id"],))
         db.commit()
         return {"verified": True, "message": "Adresse vérifiée. Vous pouvez maintenant vous connecter."}
     finally:
@@ -235,7 +239,7 @@ def reset_password(payload: ResetPasswordPayload):
             raise HTTPException(400, "Lien de réinitialisation invalide ou expiré.")
         db.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(payload.new_password), row["user_id"]))
         db.execute("DELETE FROM sessions WHERE user_id=?", (row["user_id"],))
-        db.execute("UPDATE password_reset_tokens SET consumed_at=? WHERE token_hash=?", (now_utc().isoformat(), digest(payload.token)))
+        db.execute("DELETE FROM password_reset_tokens WHERE user_id=?", (row["user_id"],))
         db.commit()
         return {"reset": True, "message": "Mot de passe modifié. Reconnectez-vous."}
     finally:
