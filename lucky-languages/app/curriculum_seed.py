@@ -1,4 +1,4 @@
-"""Idempotent seed for original, contextual A1 courses and their learning scenes.
+"""Idempotent seed for the academy CEFR curriculum and its immersive learning scenes.
 
 All generated records remain private drafts until an academy administrator completes review.
 """
