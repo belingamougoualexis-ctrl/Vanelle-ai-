@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from . import models  # noqa: F401 - register ORM metadata
 from .auth import router as auth_router
 from .config import settings
+from .curriculum import router as curriculum_router
 from .db import engine
 from .languages import router as languages_router
 
@@ -15,6 +16,7 @@ app = FastAPI(
 )
 app.include_router(auth_router)
 app.include_router(languages_router)
+app.include_router(curriculum_router)
 
 
 @app.get("/health/live", tags=["operations"])
@@ -34,7 +36,7 @@ def readiness():
             content={"status": "not_ready", "reason": "Database is unavailable or migrations have not been applied."},
         )
 
-    if migration != "0002_language_catalog":
+    if migration != "0003_curriculum":
         return JSONResponse(
             status_code=503,
             content={"status": "not_ready", "reason": "Database schema is not at the expected migration revision."},
