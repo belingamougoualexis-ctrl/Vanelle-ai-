@@ -7,6 +7,18 @@ services:
       LUCKY_DB_PATH: /data/lucky.sqlite3
       LUCKY_OLLAMA_URL: http://ollama:11434/api/generate
       LUCKY_PEDAGOGY_MODEL: qwen2.5:1.5b
+      LUCKY_ADMIN_NAME: ${LUCKY_ADMIN_NAME:-}
+      LUCKY_ADMIN_USERNAME: ${LUCKY_ADMIN_USERNAME:-}
+      LUCKY_ADMIN_PASSWORD: ${LUCKY_ADMIN_PASSWORD:-}
+      REQUIRE_EMAIL_VERIFICATION: ${REQUIRE_EMAIL_VERIFICATION:-true}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      SMTP_TIMEOUT_SECONDS: ${SMTP_TIMEOUT_SECONDS:-15}
     volumes:
       - lucky-data:/data
     depends_on:
