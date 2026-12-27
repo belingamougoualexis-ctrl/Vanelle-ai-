@@ -334,3 +334,21 @@ def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
         assert scenes == 24
         assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 24
     assert len(client.get("/api/learning-scenes?language_code=fr").json()["items"]) == 8
+
+
+def test_immersive_world_missions_are_persisted_per_account(client):
+    learner = register(client, "world_learner")
+    headers = auth(learner["access_token"])
+    assert client.get("/api/worlds/progress", headers=headers).json()["items"] == []
+    saved = client.post("/api/worlds/cafe/progress", headers=headers, json={})
+    assert saved.status_code == 200
+    assert saved.json()["saved"] is True
+    items = client.get("/api/worlds/progress", headers=headers).json()["items"]
+    assert len(items) == 1 and items[0]["scene_key"] == "cafe"
+    # Replaying a mission updates the same record rather than creating duplicates.
+    assert client.post("/api/worlds/cafe/progress", headers=headers, json={}).status_code == 200
+    with db_session() as db:
+        assert db.execute("SELECT COUNT(*) FROM world_progress WHERE student_id=?", (learner["user"]["id"],)).fetchone()[0] == 1
+    assert client.post("/api/worlds/not-a-world/progress", headers=headers, json={}).status_code == 404
+    other = register(client, "world_learner_two")
+    assert client.get("/api/worlds/progress", headers=auth(other["access_token"])).json()["items"] == []
