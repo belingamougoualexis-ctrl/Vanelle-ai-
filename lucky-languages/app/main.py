@@ -430,7 +430,7 @@ def init_db():
 @app.on_event("startup")
 def startup():
  init_db()
- # Ensure course tables exist before adding the complete CEFR learning paths.
+ # Create curriculum tables; courses remain hidden until an administrator reviews them.
  init_academy_tables()
  from .auth_hardening import initialize_auth_schema
  from .curriculum_quality import initialize_curriculum_quality
