@@ -1,0 +1,194 @@
+[
+  {
+    "language_code": "fr",
+    "title": "Français A1 — De zéro aux premières conversations",
+    "level": "A1",
+    "description": "Parcours initial de français langue étrangère : se présenter, demander un service, commander, acheter, se déplacer, réserver et gérer une situation simple. Huit leçons contextualisées avec objectifs observables, grammaire en contexte, prononciation, interaction et missions dans des scènes immersives. Contenu original en brouillon, à relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Se présenter avec naturel",
+        "Objectif : donner son nom, son origine et son activité en 4 phrases. Modèle : « Bonjour, je m’appelle Amina. Je viens du Cameroun. J’habite à Yaoundé. Je suis étudiante. » Pour demander : « Comment vous appelez-vous ? » (poli) ou « Comment tu t’appelles ? » (familier). « Je viens de » introduit l’origine ; « j’habite à » introduit le lieu de résidence. Prononciation : la liaison dans « vous appelez » est fréquente ; le h de « habite » ne s’entend pas. Distingue tu (proche) et vous (politesse ou pluriel).",
+        "Dans une rencontre, réponds en quatre phrases : ton prénom, ton pays, ta ville et ton activité. Puis demande poliment le nom de ton interlocuteur.",
+        "Bonjour, je m’appelle [prénom]. Je viens de [pays]. J’habite à [ville]. Je suis [activité]. Comment vous appelez-vous ?",
+        "classroom"
+      ],
+      [
+        "Comprendre les articles et les objets",
+        "Objectif : identifier et nommer les objets de la salle. Un et une introduisent un nom singulier indéfini : un livre, une chaise. Le et la désignent un nom connu : le tableau, la porte. Devant une voyelle, le ou la devient l’ : l’école, l’ordinateur. Au pluriel, on utilise généralement les : les cahiers. Le genre se mémorise avec le nom, pas isolément. Modèles : « C’est un stylo. » « La fenêtre est ouverte. » « Où est le dictionnaire ? »",
+        "Complète avec un, une, le, la ou l’ : « J’ai ___ cahier. ___ école est près d’ici. » Nomme ensuite deux objets autour de toi.",
+        "J’ai un cahier. L’école est près d’ici. (On peut aussi répondre « une école » si l’exercice demande l’article indéfini.)",
+        "classroom"
+      ],
+      [
+        "Poser des questions utiles",
+        "Objectif : obtenir une information simple. « Où ? » demande un lieu ; « quand ? » un moment ; « combien ? » une quantité ou un prix ; « qui ? » une personne ; « comment ? » une manière. À l’oral courant, on peut dire « Vous habitez où ? » ; la forme plus formelle est « Où habitez-vous ? ». Pour une question oui/non, l’intonation monte souvent : « Vous parlez français ? ». Réponses utiles : « Je ne sais pas », « Pouvez-vous répéter ? », « Plus lentement, s’il vous plaît. »",
+        "Dans un centre de langues, demande où se trouve la salle, à quelle heure commence le cours et combien coûte l’inscription. Écris trois questions différentes.",
+        "Où se trouve la salle ? À quelle heure commence le cours ? Combien coûte l’inscription ?",
+        "classroom"
+      ],
+      [
+        "Commander dans un café",
+        "Objectif : commander une boisson et une collation avec politesse. « Je voudrais » est une formule atténuée et courtoise ; « je veux » est plus direct. « Un café, s’il vous plaît. » « Je voudrais un thé sans sucre et un croissant. » Pour préciser : avec/sans, chaud/froid, petit/grand. Pour demander l’addition : « L’addition, s’il vous plaît. » Les noms prennent un article : un jus, une eau, un sandwich. Prononce clairement les nombres et vérifie le prix : « C’est combien ? »",
+        "Tu es au comptoir. Commande un jus d’orange et un sandwich, précise que tu ne veux pas de sucre dans le jus, puis demande le prix total.",
+        "Bonjour, je voudrais un jus d’orange sans sucre et un sandwich, s’il vous plaît. C’est combien ?",
+        "cafe"
+      ],
+      [
+        "Acheter au marché",
+        "Objectif : demander une quantité, un prix et vérifier un achat. « Je voudrais un kilo de tomates », « 500 grammes de bananes », « deux mangues ». Après une quantité, de devient souvent la forme attendue : un kilo de, beaucoup de, un peu de. Pour négocier sans impolitesse : « Est-ce que vous pouvez faire un petit prix ? ». Pour vérifier : « Elles sont mûres ? », « Combien ça fait en tout ? ». Les nombres et les unités rendent la demande précise.",
+        "Achète un kilo de tomates, trois mangues et une bouteille d’eau. Demande le prix total et vérifie si les mangues sont mûres.",
+        "Je voudrais un kilo de tomates, trois mangues et une bouteille d’eau. Combien ça fait en tout ? Les mangues sont-elles mûres ?",
+        "market"
+      ],
+      [
+        "Indiquer un chemin en ville",
+        "Objectif : comprendre et donner un itinéraire très simple. « Allez tout droit », « tournez à gauche », « tournez à droite », « traversez la rue », « près de », « en face de », « à côté de ». Pour demander : « Excusez-moi, où se trouve la pharmacie ? ». L’impératif sert à donner une instruction : aller → allez ; tourner → tournez. Ajoute un repère : « après la banque », « devant la mairie ». Écoute les mots de direction avant de bouger.",
+        "Depuis la gare, explique à un visiteur comment rejoindre la pharmacie : tout droit, deuxième rue à gauche, puis en face de la banque.",
+        "Depuis la gare, allez tout droit, prenez la deuxième rue à gauche. La pharmacie est en face de la banque.",
+        "city"
+      ],
+      [
+        "Réserver une chambre",
+        "Objectif : demander une chambre et confirmer les informations essentielles. « Je voudrais réserver une chambre pour deux personnes, pour deux nuits. » « Le petit-déjeuner est-il compris ? » « À quelle heure est le départ ? » Les prépositions « pour » indiquent la durée ou le bénéficiaire ; « du… au… » encadre une période. Vérifie le nom, les dates, le nombre de personnes et le prix avant de confirmer. Formule de clôture : « Merci, je vous confirme la réservation. »",
+        "À la réception, demande une chambre pour deux personnes pendant deux nuits, avec petit-déjeuner. Demande le prix et l’heure du départ.",
+        "Bonjour, je voudrais réserver une chambre pour deux personnes, pour deux nuits, avec le petit-déjeuner. Quel est le prix ? À quelle heure faut-il libérer la chambre ?",
+        "hotel"
+      ],
+      [
+        "Gérer un petit problème",
+        "Objectif : expliquer un problème simple et demander de l’aide. « J’ai perdu mon sac. », « Je ne trouve pas la rue. », « Mon téléphone ne fonctionne plus. » Le verbe avoir décrit souvent un état ou un problème : j’ai mal, j’ai besoin de, j’ai perdu. Pour demander de l’aide : « Pouvez-vous m’aider, s’il vous plaît ? ». Pour préciser : « Il est noir et il contient mes papiers. » Reste calme, donne les faits essentiels et vérifie que l’interlocuteur a compris.",
+        "À l’accueil d’une gare, explique que tu as perdu un sac noir contenant un cahier et un téléphone. Demande où déclarer la perte.",
+        "J’ai perdu mon sac noir. Il contient un cahier et un téléphone. Pouvez-vous m’aider ? Où dois-je déclarer la perte ?",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English A1 — First conversations in the real world",
+    "level": "A1",
+    "description": "A practical beginner pathway in English: introductions, classroom objects, useful questions, café orders, shopping, directions, hotel check-in and asking for help. Eight original lessons combine grammar, pronunciation, short dialogues and scenario-based missions. Draft content awaiting teacher review.",
+    "lessons": [
+      [
+        "Introduce yourself",
+        "Goal: introduce yourself with your name, country, city and role. Model: “Hello, my name is Amina. I’m from Cameroon. I live in Yaoundé. I’m a student.” Use “I am” for identity and “I live in” for residence. Ask “What’s your name?” in a neutral friendly situation; “Could you tell me your name?” is more formal. In speech, “I am” often contracts to “I’m”. Keep the subject pronoun: English normally requires it. Do not say “Am student”; say “I’m a student.”",
+        "Meet a new classmate. Say your name, where you are from, where you live and what you do. Ask their name.",
+        "Hello, my name is [name]. I’m from [country]. I live in [city]. I’m a [role]. What’s your name?",
+        "classroom"
+      ],
+      [
+        "Name classroom objects",
+        "Goal: identify common objects and use a/an. Use “a” before a consonant sound: a book, a chair. Use “an” before a vowel sound: an apple, an eraser. The choice depends on sound, not simply spelling. Use “this” for one thing near you and “that” for one farther away. Plural nouns often take -s: one pen, two pens. Model: “This is an eraser. Those are books.”",
+        "Point to one nearby object and one object farther away. Name each with this/that and choose a or an correctly.",
+        "This is a pen. That is an eraser. These are books.",
+        "classroom"
+      ],
+      [
+        "Ask for information",
+        "Goal: ask and answer basic questions. “Where” asks about a place; “when” about time; “who” about a person; “how much” about price or an uncountable quantity; “how many” about countable items. Question pattern with be: “Where are you?” With do: “Where do you live?” Short answers: “I live in Douala.” “At eight o’clock.” Remember the auxiliary do in present simple questions: “Do you speak English?”",
+        "At a language school, ask where Room 4 is, when the lesson starts and how much the course costs.",
+        "Where is Room 4? When does the lesson start? How much does the course cost?",
+        "classroom"
+      ],
+      [
+        "Order at a café",
+        "Goal: order food and drinks politely. “I’d like…” is a courteous request; “I want…” can sound more direct. “Could I have a glass of water, please?” is another polite option. Use “a cup of tea”, “a bottle of water”, “some bread”. “Any” is common in questions: “Do you have any juice?” To ask for the bill: “Could I have the bill, please?” Stress the key item and quantity clearly.",
+        "Order an orange juice without ice and a chicken sandwich. Ask for the total price.",
+        "Hello. I’d like an orange juice without ice and a chicken sandwich, please. How much is that?",
+        "cafe"
+      ],
+      [
+        "Shop at a market",
+        "Goal: ask for quantities and prices. Use “a kilo of”, “half a kilo of”, “a bottle of”, “three pieces of”. Countable nouns have singular and plural forms: one mango, two mangoes. “How much is this?” asks the price of one item; “How much are these?” asks about plural items. “That’s too expensive” expresses a concern; “Could you offer a lower price?” is more tactful. Listen for numbers and confirm the total before paying.",
+        "Buy one kilo of tomatoes, three mangoes and a bottle of water. Ask the total and check whether the mangoes are ripe.",
+        "I’d like a kilo of tomatoes, three mangoes and a bottle of water. How much are they altogether? Are the mangoes ripe?",
+        "market"
+      ],
+      [
+        "Find your way around town",
+        "Goal: understand and give simple directions. “Go straight ahead”, “turn left”, “turn right”, “cross the road”, “next to”, “opposite” and “between” are essential location phrases. Use the imperative for instructions: “Turn left at the bank.” Ask politely: “Excuse me, how can I get to the pharmacy?” Add a landmark so the route is easier to follow. Check understanding: “Is it far from here?”",
+        "Starting at the station, direct a visitor to the pharmacy: go straight, take the second left, and find it opposite the bank.",
+        "Go straight ahead and take the second street on the left. The pharmacy is opposite the bank.",
+        "city"
+      ],
+      [
+        "Check in at a hotel",
+        "Goal: make a simple reservation and understand check-in questions. “I have a reservation under the name…” identifies a booking. “For two nights” gives duration; “for two guests” gives the number of people. Ask “Is breakfast included?” and “What time is check-out?” Use dates carefully: “from Monday to Wednesday”. Repeat the price and dates before confirming.",
+        "At reception, say you have a reservation for two guests for two nights. Ask whether breakfast is included and when check-out is.",
+        "Hello. I have a reservation for two guests for two nights. Is breakfast included? What time is check-out?",
+        "hotel"
+      ],
+      [
+        "Ask for help with a problem",
+        "Goal: describe a simple problem and request assistance. Use “I’ve lost…” for a lost item, “I can’t find…” for a location problem, and “It doesn’t work” for a device. Add a clear description: colour, size and contents. “Could you help me, please?” is polite. “Where should I report it?” asks for the next step. Speak in short factual sentences and confirm the instructions.",
+        "At a station information desk, report a missing black bag containing a notebook and a phone. Ask where to report it.",
+        "I’ve lost my black bag. It has a notebook and a phone inside. Could you help me, please? Where should I report it?",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español A1 — Primeras interacciones cotidianas",
+    "level": "A1",
+    "description": "Itinerario inicial de español: presentarse, objetos del aula, preguntas, pedir en un café, comprar en el mercado, orientarse, registrarse en un hotel y pedir ayuda. Ocho lecciones originales con gramática contextual, pronunciación, diálogos y tareas situacionales. Borrador pendiente de revisión docente.",
+    "lessons": [
+      [
+        "Presentarse y saludar",
+        "Objetivo: presentarte con nombre, origen, ciudad y actividad. Modelo: «Hola, me llamo Amina. Soy de Camerún. Vivo en Yaundé. Soy estudiante». «Me llamo» expresa el nombre; «soy de» indica el origen; «vivo en» indica residencia. «¿Cómo te llamas?» es informal; «¿Cómo se llama usted?» es formal. En español, los signos ¿ ? y ¡ ! marcan el inicio y el final de preguntas y exclamaciones. La h de «hola» no se pronuncia.",
+        "Conoce a un compañero. Di tu nombre, tu país, tu ciudad y tu actividad. Después pregunta su nombre de manera informal.",
+        "Hola, me llamo [nombre]. Soy de [país]. Vivo en [ciudad]. Soy [actividad]. ¿Cómo te llamas?",
+        "classroom"
+      ],
+      [
+        "Nombrar objetos del aula",
+        "Objetivo: identificar objetos y usar artículos. «El» acompaña nombres masculinos singulares: el libro; «la», nombres femeninos: la mesa. «Un» y «una» presentan algo no identificado. En plural: los libros, las mesas. Ante un nombre femenino singular que empieza por a tónica se usa «el» por sonido: el agua, pero «las aguas». Aprende el artículo junto con cada sustantivo. «Esto es un cuaderno» señala un objeto.",
+        "Nombra un libro, una silla y una mesa. Después describe dos objetos usando este/esta.",
+        "Esto es un libro. Esta es una silla. La mesa está cerca de la puerta.",
+        "classroom"
+      ],
+      [
+        "Hacer preguntas básicas",
+        "Objetivo: pedir información. «Dónde» pregunta por un lugar; «cuándo», por un momento; «quién», por una persona; «cuánto», por cantidad o precio. «¿Dónde vives?» pregunta por residencia. «¿A qué hora empieza la clase?» pregunta por la hora. En español, los pronombres sujeto pueden omitirse porque la terminación verbal suele indicar la persona: «Vivo en Douala». Para pedir repetición: «¿Puede repetir, por favor?»",
+        "En una escuela de idiomas, pregunta dónde está el aula 4, a qué hora empieza la clase y cuánto cuesta el curso.",
+        "¿Dónde está el aula 4? ¿A qué hora empieza la clase? ¿Cuánto cuesta el curso?",
+        "classroom"
+      ],
+      [
+        "Pedir en una cafetería",
+        "Objetivo: pedir una bebida y comida con cortesía. «Quisiera» es una fórmula amable; «quiero» es más directa. «Un café con leche, por favor». «Un zumo sin azúcar». Para preguntar por disponibilidad: «¿Tiene agua fría?» Para pedir la cuenta: «La cuenta, por favor». «Con» y «sin» especifican ingredientes. Recuerda que «agua» es femenino, aunque se dice «el agua» en singular por la a tónica inicial: «el agua fría».",
+        "Pide un zumo de naranja sin hielo y un bocadillo de pollo. Pregunta el precio total.",
+        "Buenos días. Quisiera un zumo de naranja sin hielo y un bocadillo de pollo, por favor. ¿Cuánto es en total?",
+        "cafe"
+      ],
+      [
+        "Comprar en el mercado",
+        "Objetivo: pedir cantidades y preguntar precios. «Un kilo de tomates», «medio kilo de plátanos», «tres mangos», «una botella de agua». «¿Cuánto cuesta?» pregunta el precio singular; «¿Cuánto cuestan?» se usa para plural. «¿Me puede dar…?» es una petición cortés. Comprueba el total: «¿Cuánto es todo?» Para describir madurez: «¿Están maduros?»",
+        "Compra un kilo de tomates, tres mangos y una botella de agua. Pregunta cuánto cuestan y si los mangos están maduros.",
+        "Quisiera un kilo de tomates, tres mangos y una botella de agua. ¿Cuánto es todo? ¿Están maduros los mangos?",
+        "market"
+      ],
+      [
+        "Orientarse en la ciudad",
+        "Objetivo: comprender y dar indicaciones. «Siga todo recto», «gire a la izquierda», «gire a la derecha», «cruce la calle», «al lado de», «enfrente de». Para preguntar: «Perdone, ¿cómo puedo llegar a la farmacia?» El imperativo formal «siga/gire/cruce» es útil para dar instrucciones respetuosas. Añade referencias: «después del banco», «junto a la estación». Repite los puntos clave para confirmar el camino.",
+        "Desde la estación, explica cómo llegar a la farmacia: sigue recto, toma la segunda calle a la izquierda y está enfrente del banco.",
+        "Siga todo recto y tome la segunda calle a la izquierda. La farmacia está enfrente del banco.",
+        "city"
+      ],
+      [
+        "Registrarse en un hotel",
+        "Objetivo: solicitar una habitación y confirmar los datos. «Tengo una reserva a nombre de…» identifica la reserva. «Para dos personas» indica ocupación; «por dos noches», duración. Pregunta: «¿Está incluido el desayuno?» y «¿A qué hora es la salida?» Para fechas: «del lunes al miércoles». Confirma el precio, las fechas y el número de huéspedes antes de aceptar.",
+        "En recepción, confirma una reserva para dos personas durante dos noches. Pregunta si el desayuno está incluido y a qué hora es la salida.",
+        "Hola. Tengo una reserva para dos personas por dos noches. ¿Está incluido el desayuno? ¿A qué hora es la salida?",
+        "hotel"
+      ],
+      [
+        "Pedir ayuda y explicar un problema",
+        "Objetivo: explicar un problema cotidiano y pedir ayuda. «He perdido mi bolso» informa de una pérdida; «no encuentro la calle» explica una dificultad; «no funciona» describe un aparato averiado. Añade detalles concretos: color, tamaño y contenido. «¿Puede ayudarme, por favor?» es cortés. «¿Dónde debo informar de la pérdida?» pregunta por el procedimiento. Habla con frases cortas y comprueba las instrucciones.",
+        "En la estación, informa de que has perdido un bolso negro con un cuaderno y un teléfono. Pregunta dónde debes declarar la pérdida.",
+        "He perdido mi bolso negro. Tiene un cuaderno y un teléfono dentro. ¿Puede ayudarme, por favor? ¿Dónde debo informar de la pérdida?",
+        "station"
+      ]
+    ]
+  }
+]
