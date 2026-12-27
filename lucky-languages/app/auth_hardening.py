@@ -220,7 +220,7 @@ def forgot_password(payload: ForgotPasswordPayload):
         if row and row["email_verified"]:
             raw = secrets.token_urlsafe(40)
             db.execute("INSERT INTO password_reset_tokens(token_hash,user_id,expires_at) VALUES(?,?,?)", (digest(raw), row["id"], (now_utc() + timedelta(hours=1)).isoformat()))
-            send_transactional_email(row["email"], "Réinitialisation du mot de passe — Vanelle Academy", "Utilisez ce lien valable une heure : " + public_url("/reset-password", raw))
+            send_transactional_email(row["email"], "Réinitialisation du mot de passe — Vanelle Academy", "Utilisez ce lien valable une heure : " + public_url("/", raw))
         db.commit()
         return {"message": "Si cette adresse correspond à un compte vérifié, un e-mail de réinitialisation a été envoyé."}
     finally:
