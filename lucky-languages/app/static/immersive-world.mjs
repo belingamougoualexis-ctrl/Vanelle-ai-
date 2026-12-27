@@ -26,7 +26,7 @@ function buildMarket(s){room(s,0xe4dcc6,0xb59a78);for(const x of [-4,0,4]){box(s
 function buildCity(s){box(s,0,-.2,0,22,.35,16,0x9d9b93);box(s,0,.02,0,4,.05,16,0x46494c);for(const [x,z,c] of [[-7,-4,0xd7b99a],[-7,3,0xe2d5bf],[7,-4,0xb9c5c7],[7,3,0xd6c6ad]]){box(s,x,2,z,4,4,4,c);for(let y=1;y<4;y+=1.3)for(let dx=-1;dx<=1;dx+=2)box(s,x+dx,y,z+2.04,.55,.65,.05,0x7192a8);box(s,x,4.1,z,4,.18,4,0x6b6257)}for(let i=-7;i<=7;i+=2)box(s,i,.06,0,.08,.02,16,0xe6dfc9);box(s,0,.2,-5,1.6,.12,1.1,0xf1f0e9);box(s,0,1.2,-5,.15,2.0,.15,0x344c61);sign(s,"PHARMACY →",0,2.4,-5,2.6,.6);plant(s,-9,6);plant(s,9,6)}
 function buildHotel(s){room(s,0xe5d9c9,0x927c69);box(s,0,1.5,-4.5,8,.3,1.2,0x6f5545);box(s,0,2.6,-5,7,1.7,.15,0x35584d);sign(s,"GRAND HOTEL · RECEPTION",0,2.65,-4.88,5.4,.7);for(const x of [-2,0,2]){box(s,x,1.0,-2.4,1.2,.1,.8,0xb28d65);box(s,x,.55,-2.4,.1,1,.1,0x73553f)}box(s,4,.5,1,1.2,.9,.65,0x6a5544);box(s,4,1.2,1,1.2,.5,.65,0xb58c58);plant(s,-6,3)}
 function buildStation(s){room(s,0xd8e0e2,0x9ca8aa);box(s,0,3.8,-5.7,8,1.1,.2,0x2c465e);sign(s,"CENTRAL STATION",0,3.8,-5.55,5.4,.8);box(s,0,.1,0,3,.12,12,0x4b5053);for(const x of [-5,5]){box(s,x,2,-4,2,4,2,0xa5afb1);box(s,x,4.1,-4,2,.2,2,0x4e6273)}box(s,-3,1,1,2.2,.3,1.1,0x6e7c87);for(const x of [-3,-2])cylinder(s,x,.5,1,.06,.06,.8,0x4e5962);sign(s,"INFORMATION",3,2.8,-4.9,3.0,.7)}
-function mount(container){
+function mount(container,options={}){
  if(active?.renderer){active.renderer.setAnimationLoop(null);active.resizeObserver?.disconnect();active.renderer.dispose();active.controls.dispose();active=null}
  container.innerHTML="";
  const wrap=el("div","world-shell"),head=el("div","world-heading"),tag=el("span","world-kicker","LEARNING WORLDS · 3D INTERACTIVE"),title=el("h2","","Choisis ton environnement"),intro=el("p","","Explore un lieu, écoute le dialogue, apprends le vocabulaire et accomplis une mission. Fais glisser pour tourner la caméra et utilise la molette ou le pincement pour zoomer.");head.append(tag,title,intro);
@@ -42,10 +42,17 @@ function mount(container){
   sceneTitle.textContent=data.title;sceneMission.textContent=data.goal;goalText.textContent=data.goal;
   words.innerHTML="";data.words.forEach(([a,b])=>{const chip=el("div","world-word");chip.append(el("strong","",a),el("span","",b));words.append(chip)});
   dialogue.innerHTML="";data.dialogue.forEach(([speaker,line])=>{const item=el("div","world-line");item.append(el("b","",speaker),el("p","",line));dialogue.append(item)});
-  mission.onclick=()=>{status.textContent="Mission marquée comme terminée dans cette session. Pour enregistrer une note officielle, termine aussi la leçon correspondante.";status.classList.add("done")};
+  mission.onclick=async()=>{
+   if(completed.has(key)){status.textContent="Mission déjà enregistrée dans ton compte.";status.classList.add("done");return}
+   if(typeof options.onComplete!=="function"){status.textContent="Connecte-toi pour enregistrer cette mission.";status.classList.remove("done");return}
+   mission.disabled=true;status.textContent="Enregistrement de ta progression…";status.classList.remove("done");
+   try{await options.onComplete(key);completed.add(key);status.textContent="Mission enregistrée dans ton compte.";status.classList.add("done")}
+   catch(error){status.textContent=error?.message||"Impossible d’enregistrer la mission. Réessaie.";status.classList.remove("done")}
+   finally{mission.disabled=false}
+  };
   if(group)scene.remove(group);group=new THREE.Group();scene.add(group);
   if(key==="classroom")buildClassroom(group);if(key==="cafe")buildCafe(group);if(key==="market")buildMarket(group);if(key==="city")buildCity(group);if(key==="hotel")buildHotel(group);if(key==="station")buildStation(group);
-  controls.target.set(0,1.25,0);controls.update();status.classList.remove("done");status.textContent="Mission prête. Explore la scène puis entraîne-toi à dire les répliques.";
+  controls.target.set(0,1.25,0);controls.update();status.classList.toggle("done",completed.has(key));status.textContent=completed.has(key)?"Mission déjà enregistrée dans ton compte.":"Mission prête. Explore la scène puis entraîne-toi à dire les répliques.";
  }
  try{
   scene=new THREE.Scene();scene.background=new THREE.Color(0xece8df);scene.fog=new THREE.Fog(0xece8df,18,38);
