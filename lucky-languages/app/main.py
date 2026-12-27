@@ -580,6 +580,7 @@ def init_academy_tables():
   CREATE TABLE IF NOT EXISTS announcements(id INTEGER PRIMARY KEY,author_id INTEGER NOT NULL REFERENCES users(id),class_id INTEGER REFERENCES classes(id),title TEXT NOT NULL,body TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   CREATE TABLE IF NOT EXISTS difficulties(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id),lesson_id INTEGER REFERENCES lessons(id),topic TEXT NOT NULL,question TEXT NOT NULL,explanation TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   CREATE TABLE IF NOT EXISTS lesson_progress(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id),lesson_id INTEGER NOT NULL REFERENCES lessons(id),status TEXT NOT NULL DEFAULT 'started',score REAL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(student_id,lesson_id));
+  CREATE TABLE IF NOT EXISTS world_progress(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,scene_key TEXT NOT NULL CHECK(scene_key IN ('classroom','cafe','market','city','hotel','station')),completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(student_id,scene_key));
   CREATE TABLE IF NOT EXISTS exam_questions(id INTEGER PRIMARY KEY,language_code TEXT NOT NULL,question TEXT NOT NULL,options_json TEXT NOT NULL,correct_answer TEXT NOT NULL,explanation TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS exam_answers(id INTEGER PRIMARY KEY,attempt_id INTEGER NOT NULL REFERENCES exam_attempts(id) ON DELETE CASCADE,question_id INTEGER NOT NULL REFERENCES exam_questions(id),answer TEXT NOT NULL,UNIQUE(attempt_id,question_id));
   """)
@@ -837,6 +838,25 @@ def list_learning_scenes(language_code:Optional[str]=None):
    sql+=" AND c.language_code=?"; args.append(language_code.lower())
   rows=db.execute(sql+" ORDER BY c.language_code,c.id,l.position",args).fetchall()
  return {"items":[dict(r) for r in rows],"note":"Les scènes sont des environnements de pratique associés aux leçons; elles ne remplacent pas les validations pédagogiques."}
+@app.get("/api/worlds/progress")
+def list_world_progress(user=Depends(require_roles("student","teacher","admin"))):
+ with db_session() as db:
+  rows=db.execute("SELECT scene_key,completed_at FROM world_progress WHERE student_id=? ORDER BY completed_at DESC",(user["id"],)).fetchall()
+ return {"items":[dict(row) for row in rows]}
+
+@app.post("/api/worlds/{scene_key}/progress")
+def complete_world_progress(scene_key:str,user=Depends(require_roles("student","teacher","admin"))):
+ allowed={"classroom","cafe","market","city","hotel","station"}
+ if scene_key not in allowed: raise HTTPException(404,"Environnement introuvable")
+ with db_session() as db:
+  db.execute("""INSERT INTO world_progress(student_id,scene_key,completed_at)
+                VALUES(?,?,CURRENT_TIMESTAMP)
+                ON CONFLICT(student_id,scene_key) DO UPDATE SET completed_at=CURRENT_TIMESTAMP""",
+             (user["id"],scene_key))
+  row=db.execute("SELECT scene_key,completed_at FROM world_progress WHERE student_id=? AND scene_key=?",
+                 (user["id"],scene_key)).fetchone()
+ return {"saved":True,"item":dict(row)}
+
 @app.get("/api/courses/{course_id}")
 def course_detail(course_id:int):
  with db_session() as db:
