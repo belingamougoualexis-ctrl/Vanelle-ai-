@@ -29,12 +29,21 @@ function buildStation(s){room(s,0xd8e0e2,0x9ca8aa);box(s,0,3.8,-5.7,8,1.1,.2,0x2
 function mount(container,options={}){
  if(active?.renderer){active.renderer.setAnimationLoop(null);active.resizeObserver?.disconnect();active.renderer.dispose();active.controls.dispose();active=null}
  container.innerHTML="";
- const wrap=el("div","world-shell"),head=el("div","world-heading"),tag=el("span","world-kicker","LEARNING WORLDS · 3D INTERACTIVE"),title=el("h2","","Choisis ton environnement"),intro=el("p","","Explore un lieu, écoute le dialogue, apprends le vocabulaire et accomplis une mission. Fais glisser pour tourner la caméra et utilise la molette ou le pincement pour zoomer.");head.append(tag,title,intro);
+ const wrap=el("div","world-shell"),head=el("div","world-heading"),tag=el("span","world-kicker","LEARNING WORLDS · 3D INTERACTIVE"),title=el("h2","","Choisis ton environnement"),intro=el("p","","Explore un lieu, écoute le dialogue, apprends le vocabulaire et accomplis une mission. Fais glisser pour tourner la caméra, utilise la molette pour zoomer et touche les anneaux lumineux pour découvrir les objets et leur vocabulaire.");head.append(tag,title,intro);
  const chooser=el("div","world-chooser");
  const stage=el("div","world-stage"),canvasHost=el("div","world-canvas"),hud=el("div","world-hud"),sceneTitle=el("strong","",""),sceneMission=el("span","","");hud.append(sceneTitle,sceneMission);stage.append(canvasHost,hud);
  const side=el("aside","world-side"),goal=el("section","world-card"),goalTitle=el("h3","","Ta mission"),goalText=el("p",""),wordTitle=el("h3","","Vocabulaire essentiel"),words=el("div","world-words"),dialogueTitle=el("h3","","Dialogue guidé"),dialogue=el("div","world-dialogue"),mission=el("button","world-complete","Mission accomplie"),status=el("p","world-status","Choisis une scène pour commencer.");goal.append(goalTitle,goalText,wordTitle,words,dialogueTitle,dialogue,mission,status);side.append(goal);
  const layout=el("div","world-layout");layout.append(stage,side);wrap.append(head,chooser,layout);container.append(wrap);
  let renderer,scene,camera,controls,group,resizeObserver;
+ const completed=new Set(Array.isArray(options.completed)?options.completed:[]);
+ const hotspots={
+  classroom:[[-4,1.8,-1,"book","livre"],[0,1.8,-1,"board","tableau"],[4,1.8,-1,"chair","chaise"]],
+  cafe:[[-3,2.4,-3.8,"menu","carte"],[0,2.3,-3.8,"coffee","café"],[3,2.3,-3.8,"cup","tasse"]],
+  market:[[-4,2.2,-2.5,"mango","mangue"],[0,2.2,-2.5,"tomato","tomate"],[4,2.2,-2.5,"basket","panier"]],
+  city:[[-7,2.5,-4,"street","rue"],[0,2.7,-5,"sign","panneau"],[7,2.5,3,"building","bâtiment"]],
+  hotel:[[-2,1.8,-4.5,"reception","réception"],[0,2.9,-5,"key","clé"],[4,1.8,1,"luggage","bagage"]],
+  station:[[-5,2.2,-4,"platform","quai"],[0,4.6,-5.7,"clock","horloge"],[3,2.8,-4.9,"help desk","accueil"]]
+ };
  const keys=Object.keys(WORLDS);
  function load(key){
   const data=WORLDS[key];if(!data)return;
@@ -52,6 +61,10 @@ function mount(container,options={}){
   };
   if(group)scene.remove(group);group=new THREE.Group();scene.add(group);
   if(key==="classroom")buildClassroom(group);if(key==="cafe")buildCafe(group);if(key==="market")buildMarket(group);if(key==="city")buildCity(group);if(key==="hotel")buildHotel(group);if(key==="station")buildStation(group);
+  hotspots[key].forEach(([x,y,z,label,translation])=>{
+   const marker=new THREE.Mesh(new THREE.TorusGeometry(.34,.055,8,24),new THREE.MeshStandardMaterial({color:0x36c9a7,emissive:0x075b49,emissiveIntensity:.55,roughness:.35}));
+   marker.position.set(x,y,z);marker.userData={vocab:true,label,translation};group.add(marker);
+  });
   controls.target.set(0,1.25,0);controls.update();status.classList.toggle("done",completed.has(key));status.textContent=completed.has(key)?"Mission déjà enregistrée dans ton compte.":"Mission prête. Explore la scène puis entraîne-toi à dire les répliques.";
  }
  try{
@@ -59,6 +72,15 @@ function mount(container,options={}){
   camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(10,8,13);
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;canvasHost.append(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xffffff,0x877e70,2.0));const sun=new THREE.DirectionalLight(0xfff0d7,3.0);sun.position.set(-6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  renderer.domElement.addEventListener("pointerdown",event=>{
+   const rect=renderer.domElement.getBoundingClientRect();
+   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+   raycaster.setFromCamera(pointer,camera);
+   const hit=raycaster.intersectObjects(group?.children||[],true).find(item=>item.object.userData?.vocab);
+   if(hit){const word=hit.object.userData;status.textContent="Objet sélectionné : "+word.label+" — "+word.translation+". Répète le mot puis réutilise-le dans le dialogue.";status.classList.remove("done")}
+  });
   controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.2,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=7;controls.maxDistance=27;
   resizeObserver=new ResizeObserver(()=>{const w=Math.max(1,canvasHost.clientWidth),h=Math.max(1,canvasHost.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});resizeObserver.observe(canvasHost);
   renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
