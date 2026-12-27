@@ -64,7 +64,7 @@ If the administrator account already exists, changing these variables does not o
 
 - Registration/login with opaque bearer sessions, optional verified-email signup, expiring password recovery links, session revocation after password reset, legacy password-hash upgrades and persistent login throttling. Email-based flows require SMTP and APP_PUBLIC_URL configuration.
 - Catalogue metadata for 200+ language identifiers; catalogue entries are not claims that full lessons are available
-- A1–C2 courses for English, French and Spanish, plus introductory courses in seven additional languages
+- An administrator-only course authoring and review workflow; no course is shown as available until it has passed human approval
 - Lesson progress and saved difficulty history
 - Local Ollama tutor. `docker compose up --build` starts an Ollama model service and downloads `qwen2.5:1.5b` into a persistent model volume on first launch; this initial download requires Internet and substantial disk/RAM. No cloud AI API is used by the tutor
 - Timed multiple-choice exams for English, French and Spanish, server-side answer checking and scoring, 20-minute deadline and exit cancellation
@@ -121,5 +121,5 @@ The separate real-model integration test is `pytest -q tests/test_ai_integration
 - **Local AI:** Docker Compose provisions the Ollama engine and downloads `qwen2.5:1.5b` into a persistent volume; environment variables `LUCKY_OLLAMA_URL` and `LUCKY_PEDAGOGY_MODEL` remain configurable. If generation fails, the app uses original built-in questions/templates and labels that path separately. AI-generated questions are marked unverified and must be teacher-reviewed before high-stakes grading.
 - **Real model test:** `.github/workflows/lucky-languages-ci.yml` includes a dedicated integration job that downloads `qwen2.5:0.5b` and tests actual model output through the FastAPI endpoint; it rejects offline fallback as a passing result.
 - **Exam sources:** the UI links to official exam/resource sites for DELF/DALF/TCF, DELE, Cambridge English, HSK and Goethe. The app stores source references and reuse warnings, not copied copyrighted question papers. Each resource's specific license must be checked before importing it.
-- **Testing:** `tests/test_pedagogy.py` verifies exercise endpoint contracts. `tests/test_api.py` covers reviewed-curriculum visibility, repeated-content rejection, account verification, password reset/session revocation and login throttling.
+- **Testing:** `tests/test_pedagogy.py` verifies exercise endpoint contracts. `tests/test_api.py` covers reviewed-curriculum visibility, repeated-content rejection, account verification, password reset/session revocation and login throttling. These checks are not a substitute for a linguistic expert's review of each course.
 - **Scope:** these are starter paths and not a complete, accredited curriculum for every language or official exam. The catalogue does not imply that every language has verified lessons or question banks.
