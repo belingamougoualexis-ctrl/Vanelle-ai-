@@ -70,8 +70,8 @@ function mount(container,options={}){
  try{
   scene=new THREE.Scene();scene.background=new THREE.Color(0xece8df);scene.fog=new THREE.Fog(0xece8df,18,38);
   camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(10,8,13);
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;canvasHost.append(renderer.domElement);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x877e70,2.0));const sun=new THREE.DirectionalLight(0xfff0d7,3.0);sun.position.set(-6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+  const compactDevice=window.matchMedia("(max-width: 700px)").matches;renderer=new THREE.WebGLRenderer({antialias:!compactDevice,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compactDevice?1.5:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;canvasHost.append(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x877e70,2.0));const sun=new THREE.DirectionalLight(0xfff0d7,3.0);sun.position.set(-6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(compactDevice?1024:2048,compactDevice?1024:2048);scene.add(sun);
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   renderer.domElement.addEventListener("pointerdown",event=>{
    const rect=renderer.domElement.getBoundingClientRect();
