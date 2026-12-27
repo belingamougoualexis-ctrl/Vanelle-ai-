@@ -11,7 +11,7 @@ def client():
   with db_session() as db:
    db.execute("DELETE FROM audit_log"); db.execute("DELETE FROM email_verification_tokens"); db.execute("DELETE FROM password_reset_tokens"); db.execute("DELETE FROM auth_login_attempts"); db.execute("DELETE FROM messages"); db.execute("DELETE FROM submissions")
    db.execute("DELETE FROM assignments"); db.execute("DELETE FROM schedule"); db.execute("DELETE FROM announcements")
-   db.execute("DELETE FROM resources"); db.execute("DELETE FROM lesson_progress"); db.execute("DELETE FROM difficulties")
+   db.execute("DELETE FROM resources"); db.execute("DELETE FROM lesson_progress"); db.execute("DELETE FROM difficulties"); db.execute("DELETE FROM lessons"); db.execute("DELETE FROM courses")
    db.execute("DELETE FROM exam_answers"); db.execute("DELETE FROM enrollments"); db.execute("DELETE FROM classes"); db.execute("DELETE FROM exam_attempts")
    db.execute("DELETE FROM grades"); db.execute("DELETE FROM sessions"); db.execute("DELETE FROM users")
   yield c
@@ -87,6 +87,54 @@ def test_login_and_bad_password(client):
  assert client.post("/api/auth/login",json={"username":"student1","password":"correct-horse-battery"}).status_code==200
  assert client.post("/api/auth/login",json={"username":"student1","password":"wrong-password"}).status_code==401
  assert client.get("/api/me",headers=auth(s["access_token"])).status_code==200
+
+def test_email_verification_password_recovery_and_session_revocation(client, monkeypatch):
+    import os
+    import re
+    from app import auth_hardening
+
+    os.environ.update({
+        "SMTP_HOST":"smtp.example.test",
+        "SMTP_USERNAME":"mailer",
+        "SMTP_PASSWORD":"test-secret",
+        "MAIL_FROM":"academy@example.test",
+        "APP_PUBLIC_URL":"https://academy.example.test",
+    })
+    sent = []
+    monkeypatch.setattr(auth_hardening, "send_transactional_email", lambda to, subject, body: sent.append((to, subject, body)))
+    created = client.post("/api/auth/register", json={
+        "full_name":"Email Learner",
+        "username":"email_learner",
+        "email":"learner@example.test",
+        "password":"correct-horse-battery",
+    })
+    assert created.status_code == 201
+    assert created.json()["verification_required"] is True
+    assert "access_token" not in created.json()
+    assert client.post("/api/auth/login", json={"username":"email_learner","password":"correct-horse-battery"}).status_code == 403
+    verify_token = re.search(r"token=([A-Za-z0-9_-]+)", sent[-1][2]).group(1)
+    verified = client.get("/api/auth/verify-email", params={"token":verify_token})
+    assert verified.status_code == 200 and verified.json()["verified"] is True
+    login = client.post("/api/auth/login", json={"username":"email_learner","password":"correct-horse-battery"})
+    assert login.status_code == 200
+    old_token = login.json()["access_token"]
+    forgot = client.post("/api/auth/password/forgot", json={"email":"learner@example.test"})
+    assert forgot.status_code == 202
+    reset_token = re.search(r"token=([A-Za-z0-9_-]+)", sent[-1][2]).group(1)
+    reset = client.post("/api/auth/password/reset", json={"token":reset_token,"new_password":"a-new-secure-password"})
+    assert reset.status_code == 200
+    assert client.get("/api/me", headers=auth(old_token)).status_code == 401
+    assert client.post("/api/auth/login", json={"username":"email_learner","password":"a-new-secure-password"}).status_code == 200
+
+
+def test_login_attempts_are_rate_limited(client):
+    register(client, "throttle_account")
+    for _ in range(5):
+        response = client.post("/api/auth/login", json={"username":"throttle_account","password":"wrong-password"})
+        assert response.status_code == 401
+    locked = client.post("/api/auth/login", json={"username":"throttle_account","password":"correct-horse-battery"})
+    assert locked.status_code == 429
+
 
 def test_admin_role_management_and_teacher_grade_entry(client):
  student=register(client,"student_for_teacher")
