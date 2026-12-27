@@ -478,13 +478,13 @@ def current_user(authorization:Optional[str]=Header(default=None)):
  if not authorization or not authorization.startswith("Bearer "): raise HTTPException(401,"Authentification requise")
  token=authorization[7:].strip()
  with db_session() as db:
-  row=db.execute("SELECT u.id,u.full_name,u.username,u.role,s.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?",(digest_token(token),)).fetchone()
+  row=db.execute("SELECT u.id,u.full_name,u.username,u.role,u.email_verified,s.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?",(digest_token(token),)).fetchone()
  if not row: raise HTTPException(401,"Session invalide")
  created=datetime.fromisoformat(row["created_at"]).replace(tzinfo=timezone.utc)
  if (datetime.now(timezone.utc)-created).total_seconds()>604800:
   with db_session() as db: db.execute("DELETE FROM sessions WHERE token_hash=?",(digest_token(token),))
   raise HTTPException(401,"Session expirée : reconnectez-vous")
- return {k:row[k] for k in ("id","full_name","username","role")}
+ return {k:row[k] for k in ("id","full_name","username","role","email_verified")}
 def require_roles(*roles):
  def guard(user=Depends(current_user)):
   if user["role"] not in roles: raise HTTPException(403,"Permission insuffisante")
