@@ -436,6 +436,8 @@ def startup():
  from .curriculum_quality import initialize_curriculum_quality
  initialize_auth_schema(DB_PATH)
  initialize_curriculum_quality(DB_PATH)
+ from .curriculum_seed import seed_curriculum
+ seed_curriculum(DB_PATH)
  # Optional first-admin bootstrap: configure all three variables in the deployment environment.
  # No default credentials are created.
  admin_name=os.getenv("LUCKY_ADMIN_NAME")
@@ -823,6 +825,15 @@ def list_courses(language_code:Optional[str]=None,level:Optional[str]=None):
   if level: sql+=" AND level=?"; args.append(level)
   rows=db.execute(sql+" ORDER BY language_code,level",args).fetchall()
  return {"items":[dict(r) for r in rows]}
+@app.get("/api/learning-scenes")
+def list_learning_scenes(language_code:Optional[str]=None):
+ with db_session() as db:
+  sql="SELECT s.id,s.scene_key,s.scene_name,s.mission,c.id AS course_id,c.language_code,c.title AS course_title,l.id AS lesson_id,l.title AS lesson_title,l.position FROM learning_scenes s JOIN courses c ON c.id=s.course_id JOIN lessons l ON l.id=s.lesson_id WHERE c.review_status<>'rejected'"
+  args=[]
+  if language_code:
+   sql+=" AND c.language_code=?"; args.append(language_code.lower())
+  rows=db.execute(sql+" ORDER BY c.language_code,c.id,l.position",args).fetchall()
+ return {"items":[dict(r) for r in rows],"note":"Les scènes sont des environnements de pratique associés aux leçons; elles ne remplacent pas les validations pédagogiques."}
 @app.get("/api/courses/{course_id}")
 def course_detail(course_id:int):
  with db_session() as db:
