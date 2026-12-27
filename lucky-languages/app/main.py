@@ -610,7 +610,8 @@ def init_academy_tables():
   for code,q,opts,correct,explain in starter_questions:
    if not db.execute("SELECT id FROM exam_questions WHERE language_code=? AND question=?",(code,q)).fetchone():
     db.execute("INSERT INTO exam_questions(language_code,question,options_json,correct_answer,explanation) VALUES(?,?,?,?,?)",(code,q,json.dumps(opts,ensure_ascii=False),correct,explain))
-  for code,title,level,desc,lessons in starters:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    row=db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone()
    if not row:
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
@@ -681,7 +682,8 @@ def init_academy_tables():
     ("Recursos retóricos","La anáfora repite palabras al inicio de varias frases para crear ritmo o énfasis.","¿Cómo se llama esa repetición inicial? (anáfora/hipérbole)","anáfora"),
     ("Edición de estilo","La revisión avanzada elimina ambigüedades y adapta el tono al propósito y al lector.","¿Qué mejora la precisión? (un término específico/una frase vaga)","un término específico")]),
   ]
-  for code,title,level,desc,lessons in advanced_tracks:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    if not db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone():
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
     for i,(lt,body,exercise,answer) in enumerate(lessons,1):
@@ -717,7 +719,8 @@ def init_academy_tables():
     ("Saluer","Здравствуйте est une salutation polie; привет est plus familier. Спасибо signifie merci.","Что значит Спасибо? (merci/bonjour)","merci"),
     ("Se présenter","Я студент / Я студентка signifie « je suis étudiant / étudiante ». Я signifie je.","Я signifie… (je/tu)","je")])
   ]
-  for code,title,level,desc,lessons in additional_tracks:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    if not db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone():
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
     for i,(lt,body,exercise,answer) in enumerate(lessons,1):
