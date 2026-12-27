@@ -54,11 +54,19 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 If the administrator account already exists, changing these variables does not overwrite its password. Administrators can change roles through the administration panel.
 
+## Authored A1 pathways and immersive environments
+
+The application now seeds three original A1 pathways on first startup: French, English and Spanish, with eight distinct lessons each (24 lessons total). Lessons include a communicative objective, contextual explanation, language examples, a unique task and a reference response. They are created as **private drafts**, not silently published. An academy administrator must review the language and pedagogy in Curriculum Studio before approving a course for learners. The seeder is idempotent and stores a scene association for each lesson.
+
+The six interactive Three.js environments are a classroom, café, market, city street, hotel reception and railway station. Learners can rotate and zoom the 3D scene, inspect vocabulary, follow a model dialogue and complete a situational mission. Scenes are procedural 3D geometry rather than pre-rendered screenshots; Three.js and OrbitControls load from jsDelivr, so the first scene load needs Internet and a WebGL-capable browser. This is an interactive desktop/mobile-browser 3D experience, not a claim of VR headset support or 4K photorealistic assets.
+
+Pedagogical alignment follows the Council of Europe's CEFR Companion Volume and action-oriented classroom guidance: learners use language to accomplish meaningful real-world tasks, with interaction and mediation included in the progression. The lesson texts are original app content, not copied from examination papers or textbooks. The framework is a reference for objectives and assessment design, not a certification or claim of official accreditation.
+
 ## Learning paths
 
 - Vanelle Academy quiet-luxury visual system with ivory, champagne, sage and midnight-blue surfaces, responsive layouts, a reduced-motion-aware opening animation and CSS 3D accents.
 - A CEFR-aware curriculum authoring workflow with draft courses, lesson authoring, review queue, human approval notes and publication gating. Only approved courses appear in the learner catalogue.
-- Interactive 3D teacher gallery with six selectable rigged avatars, camera controls, rotation toggle and optional GLB import (up to 500 MB). Avatars and the viewer are loaded from external CDNs and require Internet.
+- Six interactive 3D situational learning environments (classroom, café, market, city, hotel, station), plus the 3D teacher gallery with six selectable avatars, camera controls and optional GLB import. Avatars and the viewer are loaded from external CDNs and require Internet.
 
 ## Modules implemented
 
@@ -104,7 +112,7 @@ The separate real-model integration test is `pytest -q tests/test_ai_integration
 
 ## Important scope and safety notes
 
-- The catalogue includes 200+ language identifiers, but a catalogue entry is not a course. Course content is hidden until a human reviewer approves it. The current starter exercise bank is limited to the language codes documented in the pedagogy module; coverage must be assessed per language and capability. Do not advertise every catalogue entry as a complete course.
+- The catalogue includes 200+ language identifiers, but a catalogue entry is not a course. Three A1 pathways (French, English and Spanish) are authored with eight lessons each and remain private until human review. Coverage for all other languages and levels must be assessed per language and capability. Do not advertise every catalogue entry as a complete course.
 - The starter question bank is limited; exam support must be expanded with reviewed questions before use for formal certification.
 - Exit detection relies on a client signal. Browsers and mobile operating systems cannot guarantee detection of every app switch, device shutdown, network loss or tampering. The server enforces status and time when requests reach it.
 - Docker Compose includes a local Ollama model service and automatically pulls the Qwen 1.5B weights into a persistent volume on first start. The multi-hundred-MB/GB model weights are downloaded at installation time, not checked into the source ZIP or Git repository. This first setup needs Internet; inference thereafter is local. Mobile-browser clients still call the server and do not run the model directly on the phone.
