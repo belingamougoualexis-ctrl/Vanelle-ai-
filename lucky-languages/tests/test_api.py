@@ -315,13 +315,13 @@ def test_pwa_root_worker_and_vanelle_brand_icon_are_served(client):
 
 
 
-def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
+def test_complete_cefr_curriculum_seed_is_large_diverse_and_idempotent(client):
     from app.curriculum_seed import seed_curriculum
     from app.main import DB_PATH
     first = seed_curriculum(DB_PATH)
     second = seed_curriculum(DB_PATH)
-    assert first["courses_created"] == 18
-    assert first["lessons_created"] == 99
+    assert first["courses_created"] == 198
+    assert first["lessons_created"] == 999
     assert second["courses_created"] == 0
     assert second["lessons_created"] == 0
     with db_session() as db:
@@ -330,11 +330,12 @@ def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
         scenes = db.execute("SELECT COUNT(*) AS n FROM learning_scenes").fetchone()["n"]
         assert {row["language_code"] for row in courses} == {"en","es","fr"}
         assert all(row["review_status"] == "draft" and row["published"] == 0 for row in courses)
-        assert lessons == 99
-        assert scenes == 99
-        assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 99
-    assert len(client.get("/api/learning-scenes?language_code=fr&level=A1").json()["items"]) == 8
-    assert len(client.get("/api/learning-scenes?language_code=fr&level=C2").json()["items"]) == 5
+        assert lessons == 999
+        assert scenes == 999
+        assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 999
+        assert {row["level"]: row["n"] for row in db.execute("SELECT level,COUNT(*) AS n FROM courses GROUP BY level")} == {"A1":33,"A2":33,"B1":33,"B2":33,"C1":33,"C2":33}
+    assert len(client.get("/api/learning-scenes?language_code=fr&level=A1").json()["items"]) == 58
+    assert len(client.get("/api/learning-scenes?language_code=fr&level=C2").json()["items"]) == 55
 
 
 def test_immersive_world_missions_are_persisted_per_account(client):
