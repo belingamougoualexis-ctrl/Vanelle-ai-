@@ -320,8 +320,8 @@ def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
     from app.main import DB_PATH
     first = seed_curriculum(DB_PATH)
     second = seed_curriculum(DB_PATH)
-    assert first["courses_created"] == 3
-    assert first["lessons_created"] == 24
+    assert first["courses_created"] == 18
+    assert first["lessons_created"] == 99
     assert second["courses_created"] == 0
     assert second["lessons_created"] == 0
     with db_session() as db:
@@ -330,10 +330,11 @@ def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
         scenes = db.execute("SELECT COUNT(*) AS n FROM learning_scenes").fetchone()["n"]
         assert {row["language_code"] for row in courses} == {"en","es","fr"}
         assert all(row["review_status"] == "draft" and row["published"] == 0 for row in courses)
-        assert lessons == 24
-        assert scenes == 24
-        assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 24
-    assert len(client.get("/api/learning-scenes?language_code=fr").json()["items"]) == 8
+        assert lessons == 99
+        assert scenes == 99
+        assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 99
+    assert len(client.get("/api/learning-scenes?language_code=fr&level=A1").json()["items"]) == 8
+    assert len(client.get("/api/learning-scenes?language_code=fr&level=C2").json()["items"]) == 5
 
 
 def test_immersive_world_missions_are_persisted_per_account(client):
