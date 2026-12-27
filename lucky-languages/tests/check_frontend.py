@@ -9,7 +9,7 @@ html = (root / "app" / "static" / "index.html").read_text(encoding="utf-8")
 scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
 if not scripts:
     raise SystemExit("No inline JavaScript found")
-external_scripts = [root / "app" / "static" / "practice.js", root / "app" / "static" / "teachers-3d.js"]
+external_scripts = [root / "app" / "static" / "practice.js", root / "app" / "static" / "teachers-3d.js", root / "app" / "static" / "premium.js"]
 node = shutil.which("node")
 if not node:
     raise SystemExit("Node.js is required to syntax-check the frontend")
