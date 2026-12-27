@@ -334,6 +334,10 @@ def test_complete_cefr_curriculum_seed_is_large_diverse_and_idempotent(client):
         assert scenes == 999
         assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 999
         assert {row["level"]: row["n"] for row in db.execute("SELECT level,COUNT(*) AS n FROM courses GROUP BY level")} == {"A1":33,"A2":33,"B1":33,"B2":33,"C1":33,"C2":33}
+        course_sizes = db.execute("SELECT c.id,COUNT(l.id) AS lesson_count FROM courses c LEFT JOIN lessons l ON l.course_id=c.id GROUP BY c.id").fetchall()
+        assert len(course_sizes) == 198
+        assert min(row["lesson_count"] for row in course_sizes) >= 5
+        assert db.execute("SELECT COUNT(*) FROM lessons WHERE LENGTH(TRIM(body)) < 120 OR LENGTH(TRIM(exercise)) < 15 OR LENGTH(TRIM(answer)) = 0").fetchone()[0] == 0
     assert len(client.get("/api/learning-scenes?language_code=fr&level=A1").json()["items"]) == 58
     assert len(client.get("/api/learning-scenes?language_code=fr&level=C2").json()["items"]) == 55
 
