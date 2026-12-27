@@ -317,8 +317,9 @@ def test_pwa_root_worker_and_vanelle_brand_icon_are_served(client):
 
 def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
     from app.curriculum_seed import seed_curriculum
-    first = seed_curriculum()
-    second = seed_curriculum()
+    from app.main import DB_PATH
+    first = seed_curriculum(DB_PATH)
+    second = seed_curriculum(DB_PATH)
     assert first["courses_created"] == 3
     assert first["lessons_created"] == 24
     assert second["courses_created"] == 0
