@@ -27,7 +27,7 @@ function buildCity(s){box(s,0,-.2,0,22,.35,16,0x9d9b93);box(s,0,.02,0,4,.05,16,0
 function buildHotel(s){room(s,0xe5d9c9,0x927c69);box(s,0,1.5,-4.5,8,.3,1.2,0x6f5545);box(s,0,2.6,-5,7,1.7,.15,0x35584d);sign(s,"GRAND HOTEL · RECEPTION",0,2.65,-4.88,5.4,.7);for(const x of [-2,0,2]){box(s,x,1.0,-2.4,1.2,.1,.8,0xb28d65);box(s,x,.55,-2.4,.1,1,.1,0x73553f)}box(s,4,.5,1,1.2,.9,.65,0x6a5544);box(s,4,1.2,1,1.2,.5,.65,0xb58c58);plant(s,-6,3)}
 function buildStation(s){room(s,0xd8e0e2,0x9ca8aa);box(s,0,3.8,-5.7,8,1.1,.2,0x2c465e);sign(s,"CENTRAL STATION",0,3.8,-5.55,5.4,.8);box(s,0,.1,0,3,.12,12,0x4b5053);for(const x of [-5,5]){box(s,x,2,-4,2,4,2,0xa5afb1);box(s,x,4.1,-4,2,.2,2,0x4e6273)}box(s,-3,1,1,2.2,.3,1.1,0x6e7c87);for(const x of [-3,-2])cylinder(s,x,.5,1,.06,.06,.8,0x4e5962);sign(s,"INFORMATION",3,2.8,-4.9,3.0,.7)}
 function mount(container){
- if(active?.renderer){active.renderer.setAnimationLoop(null);active.renderer.dispose();active.controls.dispose();active=null}
+ if(active?.renderer){active.renderer.setAnimationLoop(null);active.resizeObserver?.disconnect();active.renderer.dispose();active.controls.dispose();active=null}
  container.innerHTML="";
  const wrap=el("div","world-shell"),head=el("div","world-heading"),tag=el("span","world-kicker","LEARNING WORLDS · 3D INTERACTIVE"),title=el("h2","","Choisis ton environnement"),intro=el("p","","Explore un lieu, écoute le dialogue, apprends le vocabulaire et accomplis une mission. Fais glisser pour tourner la caméra et utilise la molette ou le pincement pour zoomer.");head.append(tag,title,intro);
  const chooser=el("div","world-chooser");
@@ -56,7 +56,7 @@ function mount(container){
   resizeObserver=new ResizeObserver(()=>{const w=Math.max(1,canvasHost.clientWidth),h=Math.max(1,canvasHost.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});resizeObserver.observe(canvasHost);
   renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
   keys.forEach(key=>{const b=el("button","world-choice",WORLDS[key].title);b.type="button";b.dataset.key=key;b.onclick=()=>load(key);chooser.append(b)});
-  load("classroom");active={renderer,controls,resizeObserver,scene};
+  load("classroom");active={renderer,controls,resizeObserver,scene,select:load};
  }catch(error){canvasHost.innerHTML="";const fallback=el("div","world-fallback");fallback.append(el("h3","","Affichage 3D indisponible"),el("p","","Ce navigateur ou cet appareil ne fournit pas actuellement WebGL. Essaie un navigateur compatible et active l’accélération graphique. Les objectifs, dialogues et mots-clés restent disponibles ci-contre."));canvasHost.append(fallback);chooser.querySelectorAll("button").forEach(b=>b.disabled=true);console.error("Immersive world failed to initialize",error)}
 }
-window.LuckyImmersiveWorld={mount};
+window.LuckyImmersiveWorld={mount,select:(key)=>active?.select?.(key)};
