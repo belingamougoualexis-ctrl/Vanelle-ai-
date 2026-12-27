@@ -1,0 +1,647 @@
+[
+  {
+    "language_code": "fr",
+    "title": "Français A2 — Parcours de maîtrise progressive",
+    "level": "A2",
+    "description": "Parcours original A2 en Français, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Raconter une expérience passée",
+        "Le passé composé présente un événement achevé lié au présent du récit. Il se construit avec avoir ou être au présent suivi du participe passé : « j’ai visité », « elle est arrivée ». Avec être, le participe passé s’accorde généralement avec le sujet. Les marqueurs « hier », « la semaine dernière » et « déjà » situent le récit. Distingue l’événement ponctuel de l’habitude décrite à l’imparfait.",
+        "Raconte une visite terminée : indique le lieu, deux actions successives et ce que tu as préféré.",
+        "La semaine dernière, j’ai visité le musée. J’ai découvert l’exposition puis j’ai discuté avec le guide. J’ai préféré la salle consacrée à l’histoire locale.",
+        "city"
+      ],
+      [
+        "Parler de projets et d’intentions",
+        "Le futur proche se forme avec aller au présent et l’infinitif : « nous allons partir ». Il exprime un projet envisagé ou une action imminente. « Je voudrais » atténue une demande, tandis que « je vais » annonce plus directement une intention. Pour organiser un projet, précise le moment, le lieu, les personnes concernées et une éventuelle condition pratique.",
+        "Présente un projet pour le week-end avec une date, deux activités et une solution si la météo change.",
+        "Samedi, je vais retrouver mes amis au centre-ville. Nous allons visiter le marché puis déjeuner ensemble. S’il pleut, nous irons au musée.",
+        "classroom"
+      ],
+      [
+        "Comparer et justifier un choix",
+        "Pour comparer, emploie « plus… que », « moins… que » et « aussi… que ». « Meilleur » compare la qualité d’un nom, alors que « mieux » modifie généralement un verbe. Pour justifier un choix, associe le critère à une conséquence : « Je choisis le train parce qu’il est moins fatigant ». Évite d’énumérer des adjectifs sans expliquer leur importance.",
+        "Compare deux moyens de transport pour un trajet de quatre heures et justifie ton choix avec deux critères.",
+        "Je choisis le train plutôt que le bus : il est plus confortable et je peux lire pendant le trajet. Le bus est parfois moins cher, mais le voyage est plus long.",
+        "station"
+      ],
+      [
+        "Expliquer un besoin et demander un service",
+        "Pour parler d’un besoin, utilise « avoir besoin de » suivi d’un nom ou d’un infinitif : « j’ai besoin d’un rendez-vous », « j’ai besoin de consulter ». « Il faut » exprime une nécessité générale ; « je dois » indique une obligation liée au sujet. Dans un service, décris le problème, indique depuis quand il existe et formule une demande précise.",
+        "À l’accueil d’un centre médical, explique un problème non urgent, sa durée et le rendez-vous que tu souhaites obtenir.",
+        "Bonjour, j’ai mal à la gorge depuis deux jours. Je voudrais prendre un rendez-vous cette semaine, si possible le matin.",
+        "hotel"
+      ],
+      [
+        "Relier des événements dans un récit",
+        "Les connecteurs « d’abord », « ensuite », « puis », « enfin » organisent les étapes. « Parce que » introduit une cause ; « donc » annonce une conséquence. Le récit devient plus clair lorsque chaque pronom renvoie à une personne ou un objet identifiable. Varie les connecteurs sans en placer un à chaque phrase : la chronologie doit rester naturelle.",
+        "Raconte un déplacement qui a connu un contretemps, puis explique comment tu as trouvé une solution.",
+        "D’abord, j’ai pris le bus. Ensuite, la route a été bloquée. J’ai donc appelé mon hôte et j’ai choisi un autre itinéraire. Enfin, je suis arrivé avec un peu de retard.",
+        "city"
+      ]
+    ]
+  },
+  {
+    "language_code": "fr",
+    "title": "Français B1 — Parcours de maîtrise progressive",
+    "level": "B1",
+    "description": "Parcours original B1 en Français, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Défendre une opinion avec des raisons",
+        "Une opinion argumentée associe une thèse, des raisons et des exemples vérifiables. « À mon avis » annonce un point de vue ; « en effet » introduit une justification ; « toutefois » marque une limite. Distingue un fait observable d’une interprétation personnelle. Pour rester convaincant, réponds à l’objection la plus forte plutôt que de répéter ta position.",
+        "Rédige un court avis sur l’utilité des bibliothèques publiques en donnant deux arguments et une réserve.",
+        "À mon avis, les bibliothèques restent essentielles : elles donnent accès aux livres et offrent un espace de travail calme. Toutefois, elles doivent aussi proposer des ressources numériques pour répondre aux nouveaux usages.",
+        "classroom"
+      ],
+      [
+        "Exprimer une hypothèse et une conséquence",
+        "Pour une hypothèse réaliste, « si » est suivi du présent et la conséquence peut être au futur : « si nous partons tôt, nous arriverons avant midi ». Pour une situation imaginaire, on emploie souvent l’imparfait après si et le conditionnel présent dans la conséquence. Ne place pas le conditionnel juste après « si » dans ces structures usuelles.",
+        "Propose une solution si un train est annulé et une autre si le retard ne dure que vingt minutes.",
+        "Si le train est annulé, je prendrai un autre itinéraire. Si le retard ne dure que vingt minutes, j’attendrai sur le quai et je préviendrai la personne qui m’attend.",
+        "station"
+      ],
+      [
+        "Nuancer un récit au passé",
+        "L’imparfait décrit le cadre, une habitude ou une action en cours ; le passé composé fait avancer les événements. « Pendant que » met deux actions en relation, tandis que « soudain » introduit souvent un événement inattendu. Le choix du temps modifie la perspective : arrière-plan descriptif ou événement délimité.",
+        "Raconte un incident pendant une activité habituelle en utilisant imparfait et passé composé.",
+        "Je préparais le dîner pendant que la pluie tombait. Soudain, l’électricité s’est coupée et j’ai terminé la préparation avec une lampe.",
+        "cafe"
+      ],
+      [
+        "Participer à une réunion de travail",
+        "Une intervention efficace annonce son objectif, développe une proposition et invite à la discussion. « Je propose de… » formule une action ; « nous pourrions… » ouvre une possibilité ; « si je comprends bien » vérifie une idée. Pour désaccord respectueux, critique la proposition et non la personne, puis explique le critère qui motive ton objection.",
+        "Propose une nouvelle organisation de réunion et réponds poliment à une objection sur le temps disponible.",
+        "Je propose de partager l’ordre du jour la veille. Nous pourrions ainsi commencer directement par les décisions. Je comprends la contrainte de temps ; limitons donc chaque point à cinq minutes.",
+        "classroom"
+      ],
+      [
+        "Reformuler pour faciliter la compréhension",
+        "Reformuler consiste à conserver le sens tout en changeant les mots ou la structure. « Autrement dit » introduit une explication ; « si je résume » condense les éléments essentiels. En médiation, vérifie les noms, les dates et les responsabilités : une simplification ne doit pas modifier l’information. Demande confirmation lorsque le message reste ambigu.",
+        "Résume une consigne de réservation en conservant le nombre de personnes, les dates et les services inclus.",
+        "Si je résume, la chambre est réservée pour deux personnes du 12 au 14 juin, avec petit-déjeuner. Le départ doit se faire avant 11 heures. Est-ce exact ?",
+        "hotel"
+      ]
+    ]
+  },
+  {
+    "language_code": "fr",
+    "title": "Français B2 — Parcours de maîtrise progressive",
+    "level": "B2",
+    "description": "Parcours original B2 en Français, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Construire une argumentation nuancée",
+        "Une argumentation de niveau avancé distingue la thèse, les présupposés, les preuves et les limites. « Certes… néanmoins… » reconnaît un argument avant d’en discuter la portée. « Dans la mesure où » introduit une condition ou une justification. Évite les généralisations absolues ; précise le contexte et le degré de certitude de chaque affirmation.",
+        "Défends l’apprentissage hybride en reconnaissant un risque concret et en proposant une mesure de prévention.",
+        "L’apprentissage hybride élargit l’accès aux ressources, dans la mesure où les apprenants disposent d’une connexion suffisante. Certes, l’autonomie peut devenir un obstacle ; néanmoins, un tutorat régulier et des échéances claires réduisent ce risque.",
+        "classroom"
+      ],
+      [
+        "Employer le passif et mettre l’accent",
+        "Le passif met le résultat ou le patient au premier plan : « le dossier a été envoyé ». Il se forme avec être et le participe passé, qui s’accorde avec le sujet grammatical. Le complément d’agent introduit par « par » n’est utile que si l’auteur compte. Pour insister sur une information, on peut aussi employer « c’est… qui/que », sans transformer chaque phrase en emphase.",
+        "Réécris un compte rendu de procédure en mettant les documents reçus au premier plan et l’équipe responsable en second.",
+        "Les formulaires ont été vérifiés lundi par l’équipe administrative. Les pièces manquantes ont ensuite été demandées aux candidats.",
+        "hotel"
+      ],
+      [
+        "Adapter le registre à l’interlocuteur",
+        "Le registre dépend de la relation, du but et du canal. Une demande administrative exige des formulations explicites et courtoises ; un échange familier tolère des ellipses et des expressions plus directes. « Je vous saurais gré de… » est formel et parfois lourd ; « pourriez-vous… » est souvent plus naturel. Adapter le registre ne signifie pas employer des mots compliqués.",
+        "Transforme une demande familière de report en message professionnel bref, sans paraître autoritaire.",
+        "Bonjour, serait-il possible de reporter notre rendez-vous à jeudi après-midi ? Je vous remercie de me confirmer si ce créneau vous convient.",
+        "classroom"
+      ],
+      [
+        "Synthétiser plusieurs arguments",
+        "Une synthèse regroupe les idées par thèmes plutôt que de résumer les documents l’un après l’autre. Distingue convergence, complément et contradiction. Attribue les positions à leurs sources et conserve les réserves importantes. Une conclusion solide formule ce que les éléments permettent d’affirmer, mais aussi ce qu’ils ne permettent pas de trancher.",
+        "À partir de deux avis opposés sur le télétravail, rédige une synthèse qui distingue les points communs et les désaccords.",
+        "Les deux avis reconnaissent que le télétravail réduit certains déplacements. Ils divergent sur ses effets sociaux : l’un insiste sur la concentration, l’autre sur l’isolement. Les éléments disponibles suggèrent donc que les conditions d’organisation comptent davantage qu’une règle uniforme.",
+        "classroom"
+      ],
+      [
+        "Négocier une solution équilibrée",
+        "Une négociation constructive clarifie les intérêts, distingue les positions des besoins et formule des concessions réciproques. « Si nous acceptions…, pourriez-vous… ? » relie deux engagements. Reformule l’accord final en précisant responsable, échéance et critère de réussite. Ne confonds pas compromis et abandon d’un objectif essentiel.",
+        "Négocie une échéance : tu as besoin de deux jours supplémentaires et proposes une livraison partielle intermédiaire.",
+        "Je peux transmettre la première partie mardi et la version complète jeudi. Si cette livraison intermédiaire vous convient, pourriez-vous confirmer le report de l’échéance finale ?",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "fr",
+    "title": "Français C1 — Parcours de maîtrise progressive",
+    "level": "C1",
+    "description": "Parcours original C1 en Français, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Structurer une présentation complexe",
+        "Une présentation experte guide l’auditoire par une problématique, une progression annoncée et des transitions explicites. Les connecteurs doivent signaler la relation logique, non décorer le discours. « Il convient de distinguer… » ouvre une distinction ; « ce constat appelle toutefois une réserve » introduit une limite. Une conclusion répond à la problématique sans répéter l’introduction.",
+        "Présente en trois mouvements une proposition d’amélioration d’un service public, en annonçant clairement la problématique et les limites.",
+        "La question n’est pas seulement de numériser le service, mais de garantir son accessibilité. J’examinerai d’abord les besoins, puis les solutions possibles, avant d’en préciser les limites pour les usagers éloignés du numérique.",
+        "classroom"
+      ],
+      [
+        "Interpréter l’implicite et les sous-entendus",
+        "Le sens implicite dépend du contexte, du ton et des connaissances partagées. Une formule comme « ce serait peut-être à revoir » peut atténuer une critique sans la supprimer. L’interprétation doit rester prudente : distingue ce qui est dit, ce qui est suggéré et ce qui demeure incertain. Pour vérifier, pose une question neutre plutôt que d’attribuer une intention.",
+        "Un collègue écrit : « Le calendrier est ambitieux ». Reformule deux interprétations possibles et demande une clarification non défensive.",
+        "Cela peut signifier que le délai est difficile à tenir ou simplement qu’il demande une coordination étroite. Pour clarifier, je pourrais demander : « Quel point du calendrier vous semble le plus risqué ? »",
+        "classroom"
+      ],
+      [
+        "Rédiger une note de synthèse formelle",
+        "Une note de synthèse sélectionne les informations utiles à une décision et les hiérarchise. Le style nominal peut condenser, mais un excès de noms abstraits nuit à la lisibilité. Attribue les données, indique leur date et sépare constat, analyse et recommandation. Les recommandations doivent découler des éléments présentés, sans introduire de fait nouveau.",
+        "Rédige une recommandation administrative à partir d’un constat de files d’attente et d’un manque d’information à l’accueil.",
+        "Constat : les délais d’attente augmentent et les usagers ne connaissent pas toujours les pièces requises. Il est recommandé d’afficher une liste actualisée des documents et de tester un système de rendez-vous sur un mois.",
+        "hotel"
+      ],
+      [
+        "Maîtriser la concession et la réfutation",
+        "La concession reconnaît la part valable d’une objection ; la réfutation en montre les limites à partir d’un raisonnement ou d’éléments précis. « Quand bien même » introduit une hypothèse concessive soutenue ; « encore faut-il que » souligne une condition nécessaire. Évite de caricaturer l’argument adverse : restitue-le dans sa version la plus solide.",
+        "Réponds à l’objection selon laquelle une formation en ligne ne peut jamais remplacer un cours en présence.",
+        "Il est vrai que l’apprentissage en ligne ne reproduit pas toutes les interactions spontanées d’une salle. Encore faut-il distinguer remplacement intégral et complément : des séances synchrones et des projets collaboratifs peuvent préserver une part importante de l’échange.",
+        "classroom"
+      ],
+      [
+        "Adapter son discours à un public spécialisé",
+        "Un public spécialiste attend une terminologie exacte, des distinctions méthodologiques et des limites explicites. Définis les termes rares à leur première occurrence et évite les simplifications qui changent le résultat. À l’oral, alterne précision et reformulation pour maintenir l’attention sans sacrifier la rigueur.",
+        "Explique à un comité non spécialiste la différence entre corrélation et causalité en donnant une mise en garde.",
+        "Une corrélation indique que deux phénomènes varient ensemble ; elle ne prouve pas que l’un provoque l’autre. Un troisième facteur peut expliquer leur évolution commune. Il faut donc examiner le protocole avant d’affirmer une causalité.",
+        "classroom"
+      ]
+    ]
+  },
+  {
+    "language_code": "fr",
+    "title": "Français C2 — Parcours de maîtrise progressive",
+    "level": "C2",
+    "description": "Parcours original C2 en Français, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Affiner la précision lexicale",
+        "À très haut niveau, le choix lexical tient compte de la connotation, de la collocation et du degré d’engagement. « Émettre une réserve » n’a pas la même force que « contester » ; « plausible » est moins affirmatif que « démontré ». Vérifie qu’un terme appartient au domaine concerné et qu’il ne crée pas une précision artificielle. La richesse lexicale sert la justesse, non l’ornement.",
+        "Remplace trois formulations vagues d’un rapport par des formulations précises, sans renforcer artificiellement les conclusions.",
+        "« Le résultat est intéressant » devient « le résultat est cohérent avec l’hypothèse initiale ». « Le problème est important » devient « le retard affecte directement le calendrier ». « Cela prouve » devient « ces éléments étayent l’interprétation ».",
+        "classroom"
+      ],
+      [
+        "Analyser un raisonnement contradictoire",
+        "L’analyse critique distingue prémisses explicites, présupposés, inférences et conclusion. Un argument peut être valide dans sa forme mais reposer sur une prémisse contestable. Repère les glissements de sens, les fausses alternatives et les généralisations hâtives. Une réfutation rigoureuse cible le maillon faible et reconnaît les éléments qui restent solides.",
+        "Analyse l’affirmation : « Tous les projets pilotes réussis doivent être généralisés immédiatement ». Identifie le présupposé et propose une réserve.",
+        "Le raisonnement suppose que les conditions du pilote se retrouvent à grande échelle. Or les ressources, les publics et les contraintes peuvent changer. Le succès initial justifie une évaluation élargie, pas nécessairement une généralisation immédiate.",
+        "classroom"
+      ],
+      [
+        "Produire une synthèse critique multi-sources",
+        "Une synthèse critique compare la fiabilité, la portée et les méthodes des sources. Distingue données, témoignages et interprétations ; signale les biais possibles sans rejeter automatiquement une source. Les divergences peuvent venir de périodes, d’échantillons ou de définitions différentes. La conclusion doit calibrer son degré de certitude à la qualité des éléments.",
+        "Rédige une conclusion qui confronte une enquête locale et une étude nationale dont les résultats diffèrent.",
+        "Les résultats ne sont pas directement contradictoires : l’enquête locale décrit un contexte particulier, tandis que l’étude nationale agrège des situations variées. Leur rapprochement suggère une tendance générale, mais appelle des données locales supplémentaires avant toute décision ciblée.",
+        "classroom"
+      ],
+      [
+        "Jouer sur le rythme et la rhétorique",
+        "Le rythme argumentatif repose sur la longueur des phrases, les reprises et les contrastes. Une phrase courte peut marquer une conclusion ; une période plus ample peut développer une nuance. Les parallélismes renforcent la mémorisation, mais deviennent artificiels s’ils sont systématiques. La rhétorique doit rendre le raisonnement plus perceptible, non masquer ses faiblesses.",
+        "Réécris une conclusion en utilisant un parallélisme mesuré et une phrase finale brève.",
+        "Une politique durable doit être lisible pour les citoyens, praticable pour les agents et évaluable par les responsables. Sans évaluation, elle reste une intention.",
+        "classroom"
+      ],
+      [
+        "Reformuler avec une maîtrise stylistique",
+        "La reformulation avancée conserve les présupposés pertinents, le degré de certitude et la relation logique du texte source. Une paraphrase ne doit ni simplifier à l’excès ni renforcer l’assertion. Selon le destinataire, transforme le ton et la structure tout en préservant les données, les réserves et les responsabilités. Vérifie les références après chaque déplacement de phrase.",
+        "Reformule une recommandation technique pour un décideur, en conservant la réserve méthodologique et l’échéance.",
+        "Nous recommandons un déploiement progressif dès le prochain trimestre, sous réserve de confirmer la stabilité des résultats sur un échantillon plus large.",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English A2 — Parcours de maîtrise progressive",
+    "level": "A2",
+    "description": "Parcours original A2 en English, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Describe a completed experience",
+        "The present perfect links a past experience to the present: “I have visited”, “She has never travelled”. Use the past simple when a finished time is stated: “I visited last year”. The distinction is about viewpoint, not simply how recent the event feels. Sequence a short account with “first”, “then” and “finally”, and include one reaction.",
+        "Describe a visit you completed. Include the place, two activities and one opinion.",
+        "I visited the history museum last Saturday. First, I explored the main exhibition, then I spoke to a guide. I enjoyed the local history section most.",
+        "city"
+      ],
+      [
+        "Make plans and arrangements",
+        "Use “going to” for intentions and plans supported by present evidence; use the present continuous for fixed arrangements: “I’m meeting Sam at six”. “Might” expresses possibility, while “will” can make a decision at the moment of speaking. Give the time, place and people involved so the plan is clear.",
+        "Explain your weekend plan and offer an alternative if the weather is bad.",
+        "I’m meeting my friends downtown on Saturday. We’re visiting the market and having lunch. If it rains, we might go to the museum instead.",
+        "classroom"
+      ],
+      [
+        "Compare options and explain a choice",
+        "Use “more… than”, “less… than” and “as… as” to compare. “Better” is the comparative of good; “best” is the superlative. A useful recommendation links a criterion to a consequence: “The train is more comfortable, so I can work during the journey.” Avoid listing adjectives without explaining why they matter.",
+        "Choose between a bus and a train for a four-hour journey. Give two reasons for your decision.",
+        "I would choose the train because it is more comfortable and I can read. The bus may be cheaper, but the journey usually takes longer.",
+        "station"
+      ],
+      [
+        "Explain a need and request a service",
+        "“Need to” is followed by a base verb; “need” can also take a noun: “I need an appointment”. “Have to” expresses an obligation, while “should” gives advice. In a service situation, state the problem, how long it has existed and what help you need. Use “Could I…?” for a polite request.",
+        "At a clinic reception desk, describe a non-urgent problem and request a morning appointment.",
+        "Hello. I have had a sore throat for two days. Could I book an appointment this week, preferably in the morning?",
+        "hotel"
+      ],
+      [
+        "Tell a story in sequence",
+        "Use “first”, “after that”, “while” and “eventually” to make a story easy to follow. The past continuous sets the background; the past simple marks a completed event: “I was waiting when the bus arrived”. “Because” gives a reason and “so” introduces a result. Keep pronoun references clear.",
+        "Describe a journey with one unexpected problem and explain how you solved it.",
+        "I was travelling to the station when the bus broke down. I called my host, checked another route and eventually arrived by taxi.",
+        "city"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English B1 — Parcours de maîtrise progressive",
+    "level": "B1",
+    "description": "Parcours original B1 en English, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Support an opinion with evidence",
+        "A convincing opinion has a clear claim, supporting reasons and a relevant example. “In my view” introduces a position; “for instance” makes it concrete; “however” signals a limitation. Separate observable facts from personal interpretation. Address a reasonable counterargument instead of repeating the same claim.",
+        "Write a short opinion on public libraries, with two reasons and one qualification.",
+        "In my view, public libraries remain valuable because they provide free access to books and quiet study spaces. However, they should also offer digital resources to meet changing needs.",
+        "classroom"
+      ],
+      [
+        "Discuss realistic and imaginary conditions",
+        "For a likely future condition, use present simple after “if” and “will” in the result: “If the train is late, I’ll call you.” For an unreal or imagined situation, use past simple after “if” and “would” in the result. Do not normally put “will” immediately after “if” in these conditional patterns.",
+        "Give one plan if a train is cancelled and another if it is only twenty minutes late.",
+        "If the train is cancelled, I’ll take the next available route. If it is only twenty minutes late, I’ll wait and message the person meeting me.",
+        "station"
+      ],
+      [
+        "Narrate events with a clear viewpoint",
+        "Past simple moves the story forward; past continuous describes an action in progress or background. “While” often connects simultaneous events, and “suddenly” highlights an interruption. Choose the tense according to what the reader should notice: the setting, a repeated habit or a completed event.",
+        "Describe an ordinary activity interrupted by an unexpected event.",
+        "I was preparing dinner while it was raining outside. Suddenly, the electricity went off, so I finished cooking by torchlight.",
+        "cafe"
+      ],
+      [
+        "Contribute constructively to a meeting",
+        "A useful meeting contribution states the point, gives a reason and invites a response. “I suggest…” proposes an action; “we could…” opens an option; “if I understand correctly…” checks meaning. Disagree with an idea rather than attacking its author, and identify the practical criterion behind your concern.",
+        "Suggest a better meeting structure and respond politely to a time-related objection.",
+        "I suggest sharing the agenda the day before. We could then focus on decisions. I understand the time concern, so we can limit each item to five minutes.",
+        "classroom"
+      ],
+      [
+        "Summarise and clarify information",
+        "A summary keeps the essential facts while removing repetition. “In other words” introduces a paraphrase; “to sum up” signals a concise conclusion. In mediation, preserve names, dates, responsibilities and conditions. Ask for confirmation when a detail is uncertain rather than silently filling the gap.",
+        "Summarise a hotel booking, keeping the dates, number of guests and included services.",
+        "To confirm, the room is booked for two guests from 12 to 14 June, with breakfast included. Check-out is before 11 a.m. Is that correct?",
+        "hotel"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English B2 — Parcours de maîtrise progressive",
+    "level": "B2",
+    "description": "Parcours original B2 en English, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Build a qualified argument",
+        "An advanced argument distinguishes a claim, its assumptions, supporting evidence and limitations. “Admittedly” concedes a point; “nevertheless” introduces a counterweight. “To the extent that” limits the scope of a statement. Avoid absolute claims when the evidence is conditional, and explain what would change your conclusion.",
+        "Defend blended learning while acknowledging one concrete risk and proposing a safeguard.",
+        "Blended learning can widen access where learners have reliable connectivity. Admittedly, it requires self-management; nevertheless, regular tutoring and clear deadlines can reduce that risk.",
+        "classroom"
+      ],
+      [
+        "Use passive voice and information focus",
+        "The passive places the affected person or result in focus: “The application was reviewed”. Form it with be plus a past participle, which agrees with the grammatical subject. Include the agent only when it matters. Cleft structures such as “What matters is…” can highlight a point, but overuse makes prose heavy.",
+        "Rewrite a short process update to foreground the documents received and identify the responsible team second.",
+        "The forms were checked on Monday by the administration team. Missing documents were then requested from the applicants.",
+        "hotel"
+      ],
+      [
+        "Choose register and tone deliberately",
+        "Register depends on audience, relationship, purpose and channel. A formal request should be explicit and courteous; an informal message can be shorter. “I would be grateful if…” is formal, while “Could you…?” is often more direct and natural. Professional language is not the same as complicated language: clarity remains the priority.",
+        "Turn a casual request to postpone a meeting into a concise professional message.",
+        "Hello, would it be possible to move our meeting to Thursday afternoon? Please let me know whether that time works for you. Thank you.",
+        "classroom"
+      ],
+      [
+        "Synthesize contrasting viewpoints",
+        "A synthesis groups ideas by theme rather than summarising each source in turn. Identify agreement, complementary points and disagreement. Attribute claims to their sources and retain important qualifications. The conclusion should state what the evidence supports and what remains unresolved.",
+        "Synthesize two contrasting views on remote work without choosing a side prematurely.",
+        "Both accounts suggest that remote work can reduce commuting. They differ on its social effects: one stresses concentration, while the other highlights isolation. The evidence points to the importance of working conditions rather than a universal rule.",
+        "classroom"
+      ],
+      [
+        "Negotiate a workable agreement",
+        "Effective negotiation separates positions from underlying interests and makes reciprocal commitments explicit. “If we can agree on…, would you be able to…?” links two actions. Restate the final agreement with an owner, deadline and success criterion. A compromise should solve the practical issue without hiding unresolved risks.",
+        "Negotiate a two-day extension by offering an interim delivery.",
+        "I can send the first section on Tuesday and the complete version on Thursday. If that interim delivery works for you, could you confirm the revised final deadline?",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English C1 — Parcours de maîtrise progressive",
+    "level": "C1",
+    "description": "Parcours original C1 en English, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Deliver a structured expert presentation",
+        "An advanced presentation guides listeners through a question, a stated route and a sequence of connected claims. Transitions should express logical relations rather than decorate the speech. “It is important to distinguish…” opens a distinction; “this conclusion requires a qualification” introduces a limit. End by answering the opening question, not by repeating the introduction.",
+        "Present a three-part proposal to improve a public service, including one limitation.",
+        "The challenge is not simply to digitise the service, but to keep it accessible. I will examine user needs, compare possible solutions and then consider the limits for people with restricted digital access.",
+        "classroom"
+      ],
+      [
+        "Interpret implication cautiously",
+        "Implied meaning depends on context, tone and shared assumptions. “That is an ambitious timetable” may express admiration, concern or indirect criticism. Separate the literal statement from plausible implications and from assumptions you cannot verify. A neutral follow-up question is safer than assigning an intention to the speaker.",
+        "A colleague writes, “The schedule is ambitious.” Give two possible interpretations and ask a neutral clarification.",
+        "It may mean the deadline is difficult, or that coordination will need to be especially careful. I could ask: “Which part of the schedule do you see as the main risk?”",
+        "classroom"
+      ],
+      [
+        "Write a formal decision brief",
+        "A decision brief selects and ranks information relevant to a choice. Separate findings, analysis and recommendations; attribute data and give dates. Nominal style can be concise, but too many abstract nouns reduce readability. Recommendations must follow from the evidence rather than introduce unsupported facts.",
+        "Draft a recommendation from a finding of long queues and unclear reception requirements.",
+        "Finding: waiting times have increased and visitors do not always know which documents are required. Recommendation: publish an updated checklist and trial an appointment system for one month.",
+        "hotel"
+      ],
+      [
+        "Concede and rebut precisely",
+        "A concession recognises the strongest part of an opposing point; a rebuttal explains its limits with reasoning or evidence. “Even if” introduces a concession, while “that does not necessarily mean” prevents an unsupported conclusion. Do not caricature the opposing position: respond to its most reasonable form.",
+        "Respond to the claim that online learning can never replace face-to-face teaching.",
+        "It is true that online learning cannot reproduce every spontaneous classroom interaction. That does not mean it has no collaborative value: live sessions and shared projects can preserve meaningful exchange.",
+        "classroom"
+      ],
+      [
+        "Adapt explanations to specialist and non-specialist audiences",
+        "Specialists expect precise terminology, methodological distinctions and explicit limitations. Non-specialists need definitions and a visible line of reasoning. Define a technical term when it first appears and avoid simplifications that change the conclusion. A strong explanation can move between precision and plain-language paraphrase.",
+        "Explain correlation and causation to a non-specialist committee, with one warning.",
+        "Correlation means two variables change together; it does not show that one causes the other. A third factor may explain both. We must examine the study design before making a causal claim.",
+        "classroom"
+      ]
+    ]
+  },
+  {
+    "language_code": "en",
+    "title": "English C2 — Parcours de maîtrise progressive",
+    "level": "C2",
+    "description": "Parcours original C2 en English, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Select vocabulary with exact force",
+        "At the highest level, lexical choice depends on connotation, collocation and degree of commitment. “Suggests” is weaker than “demonstrates”; “raises a concern” differs from “invalidates”. Choose terms that match the evidence and the field. Avoid false precision and ornamental synonyms that subtly change the claim.",
+        "Replace three vague report statements with precise formulations without strengthening the evidence.",
+        "“The result is interesting” becomes “the result is consistent with the initial hypothesis”. “This proves” becomes “these findings support the interpretation”.",
+        "classroom"
+      ],
+      [
+        "Evaluate complex reasoning",
+        "Critical analysis separates explicit premises, hidden assumptions, inferences and conclusions. An argument may be logically structured yet rely on a disputed premise. Look for equivocation, false alternatives and premature generalisation. A rigorous rebuttal targets the weakest inference while acknowledging any sound evidence.",
+        "Evaluate: “Every successful pilot project should be scaled up immediately.” Identify its assumption and a limitation.",
+        "The claim assumes that pilot conditions remain stable at scale. Resources, participants and constraints may change. Initial success justifies broader evaluation, not automatic expansion.",
+        "classroom"
+      ],
+      [
+        "Synthesize evidence across sources",
+        "A critical synthesis compares source reliability, scope and method. Distinguish measurements, testimony and interpretation; identify possible bias without dismissing a source automatically. Different results may reflect periods, samples or definitions. Calibrate the conclusion to the strength and comparability of the evidence.",
+        "Conclude from a local survey and a national study that report different outcomes.",
+        "The findings are not necessarily incompatible: the local survey describes one setting, while the national study aggregates varied contexts. Together they suggest a broad pattern, but local decisions require additional local evidence.",
+        "classroom"
+      ],
+      [
+        "Control rhythm and rhetorical emphasis",
+        "Rhetorical rhythm depends on sentence length, repetition and contrast. A short sentence can sharpen a conclusion; a longer period can accommodate qualification. Parallel structures aid memory but become mechanical when repeated too often. Rhetoric should make reasoning visible, not conceal weak evidence.",
+        "Rewrite a conclusion using restrained parallelism and a decisive final sentence.",
+        "A durable policy must be understandable to citizens, workable for staff and measurable by decision-makers. Without evaluation, it remains an intention.",
+        "classroom"
+      ],
+      [
+        "Reframe meaning for a new audience",
+        "Advanced reformulation preserves relevant assumptions, degree of certainty and logical relations. A paraphrase must not strengthen or weaken the source claim inadvertently. Adapt tone and structure to the recipient while preserving data, qualifications and responsibility. Recheck references whenever clauses are moved.",
+        "Rewrite a technical recommendation for a senior decision-maker while retaining its methodological caveat and timing.",
+        "We recommend a phased launch next quarter, subject to confirming that the results remain stable in a larger sample.",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español A2 — Parcours de maîtrise progressive",
+    "level": "A2",
+    "description": "Parcours original A2 en Español, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Contar una experiencia terminada",
+        "El pretérito perfecto compuesto se forma con haber y el participio: «he visitado», «ha llegado». En muchas variedades se usa para experiencias conectadas con el presente; el pretérito indefinido sitúa acciones en un periodo terminado: «visité ayer». Los marcadores temporales ayudan, pero también importa la variedad regional. Ordena el relato con «primero», «después» y «por último».",
+        "Cuenta una visita terminada: indica el lugar, dos actividades y lo que más te gustó.",
+        "El sábado pasado visité el museo de historia. Primero recorrí la exposición principal y después hablé con una guía. Me gustó especialmente la sala dedicada a la historia local.",
+        "city"
+      ],
+      [
+        "Hablar de planes e intenciones",
+        "«Ir a» más infinitivo expresa una intención o un plan: «voy a estudiar». El presente progresivo puede expresar un acuerdo ya organizado: «estoy quedando con Ana a las seis». «Quizá» y «a lo mejor» introducen posibilidad. Para que un plan sea claro, indica cuándo, dónde, con quién y qué alternativa existe.",
+        "Presenta tus planes para el fin de semana y una alternativa si llueve.",
+        "El sábado voy a encontrarme con mis amigos en el centro. Vamos a visitar el mercado y después comeremos juntos. Si llueve, quizá vayamos al museo.",
+        "classroom"
+      ],
+      [
+        "Comparar opciones y justificar una elección",
+        "Para comparar, usa «más… que», «menos… que» y «tan… como». «Mejor» compara calidad; «mejor» también puede funcionar como adverbio según el contexto. Justifica la elección relacionando un criterio con una consecuencia: «El tren es más cómodo, así que puedo leer». No basta con enumerar adjetivos.",
+        "Elige entre autobús y tren para un viaje de cuatro horas y justifica la decisión.",
+        "Elegiría el tren porque es más cómodo y puedo leer durante el viaje. El autobús puede ser más barato, pero normalmente tarda más.",
+        "station"
+      ],
+      [
+        "Explicar una necesidad y pedir un servicio",
+        "«Necesitar» puede llevar un sustantivo o un infinitivo: «necesito una cita», «necesito consultar». «Tener que» expresa obligación y «debería» suele expresar consejo. En un servicio, explica el problema, desde cuándo existe y qué ayuda necesitas. «¿Podría…?» permite formular una petición cortés.",
+        "En la recepción de un centro médico, explica un problema no urgente y pide una cita por la mañana.",
+        "Buenos días. Me duele la garganta desde hace dos días. ¿Podría pedir una cita esta semana, preferiblemente por la mañana?",
+        "hotel"
+      ],
+      [
+        "Relatar hechos en orden",
+        "«Primero», «luego», «mientras» y «finalmente» organizan una narración. El imperfecto describe el contexto o una acción en curso; el indefinido presenta un hecho terminado. «Porque» expresa causa y «por eso» introduce consecuencia. Comprueba que cada pronombre se refiera claramente a una persona u objeto.",
+        "Cuenta un viaje con un imprevisto y explica cómo encontraste una solución.",
+        "Iba hacia la estación cuando el autobús se averió. Llamé a mi anfitrión, busqué otra ruta y finalmente llegué en taxi.",
+        "city"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español B1 — Parcours de maîtrise progressive",
+    "level": "B1",
+    "description": "Parcours original B1 en Español, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Defender una opinión con argumentos",
+        "Una opinión convincente presenta una tesis, razones y un ejemplo pertinente. «Desde mi punto de vista» introduce la postura; «por ejemplo» concreta una razón; «sin embargo» señala un límite. Separa los hechos observables de las interpretaciones personales. Responde a una objeción razonable en vez de repetir la misma idea.",
+        "Escribe una opinión breve sobre las bibliotecas públicas con dos razones y una reserva.",
+        "Desde mi punto de vista, las bibliotecas públicas siguen siendo valiosas porque ofrecen libros gratuitos y espacios tranquilos. Sin embargo, también deberían proporcionar recursos digitales para responder a nuevas necesidades.",
+        "classroom"
+      ],
+      [
+        "Expresar condiciones reales e hipotéticas",
+        "En una condición posible, se usa presente de indicativo después de «si» y futuro o imperativo en la consecuencia: «Si llega tarde, te llamaré». Para una situación imaginaria, suele usarse imperfecto de subjuntivo y condicional: «Si tuviera tiempo, viajaría». Evita el futuro inmediatamente después de «si» en estas estructuras.",
+        "Propón una solución si cancelan un tren y otra si solo llega veinte minutos tarde.",
+        "Si cancelan el tren, tomaré otra ruta. Si solo llega veinte minutos tarde, esperaré y avisaré a la persona que viene a buscarme.",
+        "station"
+      ],
+      [
+        "Narrar con distintos planos temporales",
+        "El imperfecto presenta el contexto, una costumbre o una acción en curso; el indefinido hace avanzar el relato con un hecho terminado. «Mientras» relaciona acciones simultáneas y «de repente» introduce una interrupción. El tiempo verbal elegido orienta la atención del lector hacia el fondo o el acontecimiento.",
+        "Cuenta una actividad habitual interrumpida por un hecho inesperado.",
+        "Estaba preparando la cena mientras llovía fuera. De repente se fue la electricidad, así que terminé de cocinar con una linterna.",
+        "cafe"
+      ],
+      [
+        "Participar de forma constructiva en una reunión",
+        "Una intervención útil presenta el punto, lo justifica e invita a responder. «Propongo que…» introduce una propuesta; «podríamos…» abre una posibilidad; «si he entendido bien…» comprueba el sentido. Para discrepar, cuestiona la idea y no a la persona, y explica el criterio práctico de tu reserva.",
+        "Propón una estructura mejor para una reunión y responde con cortesía a una objeción sobre el tiempo.",
+        "Propongo compartir el orden del día el día anterior. Así podríamos centrarnos directamente en las decisiones. Entiendo la limitación de tiempo; podemos dedicar cinco minutos a cada punto.",
+        "classroom"
+      ],
+      [
+        "Resumir y aclarar información",
+        "Un resumen conserva los datos esenciales y elimina repeticiones. «En otras palabras» introduce una reformulación; «en resumen» anuncia una conclusión breve. En mediación, conserva nombres, fechas, responsabilidades y condiciones. Si un dato no está claro, pide confirmación en lugar de completarlo por intuición.",
+        "Resume una reserva de hotel conservando fechas, número de huéspedes y servicios incluidos.",
+        "Para confirmar: la habitación está reservada para dos personas del 12 al 14 de junio, con desayuno incluido. La salida es antes de las once. ¿Es correcto?",
+        "hotel"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español B2 — Parcours de maîtrise progressive",
+    "level": "B2",
+    "description": "Parcours original B2 en Español, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Desarrollar una argumentación matizada",
+        "Una argumentación avanzada distingue tesis, supuestos, pruebas y límites. «Es cierto que…; no obstante…» reconoce una parte del argumento y presenta otra perspectiva. «En la medida en que» delimita el alcance de una afirmación. Evita las generalizaciones absolutas cuando la evidencia depende del contexto y explica qué podría cambiar tu conclusión.",
+        "Defiende la enseñanza híbrida, reconoce un riesgo concreto y propone una medida preventiva.",
+        "La enseñanza híbrida amplía el acceso cuando el alumnado dispone de conexión estable. Es cierto que exige autonomía; no obstante, la tutoría periódica y los plazos claros pueden reducir ese riesgo.",
+        "classroom"
+      ],
+      [
+        "Usar la voz pasiva y destacar información",
+        "La pasiva perifrástica se forma con ser y el participio: «el documento fue revisado». El participio concuerda con el sujeto gramatical. El complemento agente con «por» solo se añade si importa identificar quién realiza la acción. Las construcciones enfáticas como «lo importante es…» destacan una idea, pero su abuso vuelve pesado el texto.",
+        "Reescribe un informe breve destacando primero los documentos recibidos y después el equipo responsable.",
+        "Los formularios fueron revisados el lunes por el equipo administrativo. Después se solicitaron los documentos que faltaban.",
+        "hotel"
+      ],
+      [
+        "Ajustar el registro y el tono",
+        "El registro depende del destinatario, la relación, el objetivo y el canal. Una petición formal debe ser clara y cortés; un mensaje informal puede ser más breve. «Le agradecería que…» es formal, mientras que «¿podría…?» suele resultar natural y directo. El lenguaje profesional no necesita palabras complicadas: la claridad sigue siendo prioritaria.",
+        "Transforma una petición informal para aplazar una reunión en un mensaje profesional y breve.",
+        "Buenos días. ¿Sería posible trasladar nuestra reunión al jueves por la tarde? Le agradecería que me confirmara si ese horario le viene bien. Gracias.",
+        "classroom"
+      ],
+      [
+        "Sintetizar puntos de vista diferentes",
+        "Una síntesis organiza las ideas por temas y no resume cada fuente por separado. Distingue coincidencias, aportaciones complementarias y desacuerdos. Atribuye las afirmaciones a sus fuentes y conserva las reservas importantes. La conclusión debe indicar qué permite afirmar la evidencia y qué sigue sin resolverse.",
+        "Sintetiza dos opiniones opuestas sobre el trabajo a distancia sin elegir una postura demasiado pronto.",
+        "Ambas opiniones señalan que el trabajo a distancia puede reducir los desplazamientos. Difieren en sus efectos sociales: una destaca la concentración y otra el aislamiento. La evidencia apunta a la importancia de las condiciones de trabajo, no a una regla universal.",
+        "classroom"
+      ],
+      [
+        "Negociar un acuerdo viable",
+        "Una negociación eficaz distingue posiciones e intereses y hace explícitos los compromisos recíprocos. «Si pudiéramos acordar…, ¿podría usted…?» relaciona dos acciones. Resume el acuerdo final con responsable, plazo y criterio de éxito. Un compromiso no debe ocultar los riesgos que todavía quedan abiertos.",
+        "Negocia dos días adicionales para entregar un trabajo y ofrece una entrega parcial intermedia.",
+        "Puedo enviar la primera parte el martes y la versión completa el jueves. Si esa entrega intermedia le parece adecuada, ¿podría confirmar el nuevo plazo final?",
+        "station"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español C1 — Parcours de maîtrise progressive",
+    "level": "C1",
+    "description": "Parcours original C1 en Español, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Presentar un tema complejo con estructura",
+        "Una presentación avanzada guía al público mediante una pregunta central, un recorrido anunciado y una secuencia lógica. Los conectores deben expresar relaciones reales y no decorar el discurso. «Conviene distinguir…» abre una distinción; «esta conclusión requiere una reserva» introduce un límite. El cierre debe responder a la pregunta inicial.",
+        "Presenta una propuesta de mejora de un servicio público en tres partes e incluye una limitación.",
+        "El reto no consiste únicamente en digitalizar el servicio, sino en mantenerlo accesible. Examinaré las necesidades de los usuarios, compararé soluciones y consideraré los límites para quienes tienen poco acceso digital.",
+        "classroom"
+      ],
+      [
+        "Interpretar lo implícito con prudencia",
+        "El significado implícito depende del contexto, el tono y los supuestos compartidos. «El calendario es ambicioso» puede expresar admiración, preocupación o una crítica indirecta. Separa lo que se dice literalmente de las interpretaciones posibles y de lo que no se puede confirmar. Una pregunta neutral permite aclarar sin atribuir intenciones.",
+        "Un compañero escribe: «El calendario es ambicioso». Da dos interpretaciones y formula una pregunta neutral.",
+        "Puede significar que el plazo es difícil o que hará falta una coordinación especial. Podría preguntar: «¿Qué parte del calendario considera más arriesgada?»",
+        "classroom"
+      ],
+      [
+        "Redactar una nota formal para decidir",
+        "Una nota de decisión selecciona y jerarquiza la información relevante. Separa observaciones, análisis y recomendaciones; atribuye los datos e indica su fecha. El estilo nominal puede ser conciso, pero demasiados sustantivos abstractos reducen la claridad. La recomendación debe derivarse de la evidencia y no añadir hechos no demostrados.",
+        "Redacta una recomendación a partir de largas esperas y falta de información en recepción.",
+        "Observación: los tiempos de espera han aumentado y los usuarios no siempre conocen los documentos necesarios. Recomendación: publicar una lista actualizada y probar un sistema de citas durante un mes.",
+        "hotel"
+      ],
+      [
+        "Conceder y refutar con precisión",
+        "La concesión reconoce la parte más sólida de una objeción; la refutación explica sus límites con razones o pruebas. «Aunque» introduce una concesión y «eso no implica necesariamente que» evita una conclusión injustificada. No caricaturices la postura contraria: responde a su versión más razonable.",
+        "Responde a la afirmación de que el aprendizaje en línea nunca puede sustituir a las clases presenciales.",
+        "Es cierto que el aprendizaje en línea no reproduce todas las interacciones espontáneas del aula. Eso no implica que carezca de valor colaborativo: las sesiones en directo y los proyectos compartidos pueden mantener intercambios significativos.",
+        "classroom"
+      ],
+      [
+        "Adaptar una explicación a públicos distintos",
+        "Un público especializado espera terminología precisa, distinciones metodológicas y límites explícitos. Un público general necesita definiciones y un hilo argumental visible. Define los términos técnicos cuando aparecen por primera vez y evita simplificaciones que alteren la conclusión. Alterna precisión y paráfrasis sencilla para facilitar la comprensión.",
+        "Explica a un comité no especializado la diferencia entre correlación y causalidad.",
+        "La correlación indica que dos variables cambian juntas; no demuestra que una cause la otra. Un tercer factor puede explicar ambas. Antes de afirmar causalidad, debemos examinar el diseño del estudio.",
+        "classroom"
+      ]
+    ]
+  },
+  {
+    "language_code": "es",
+    "title": "Español C2 — Parcours de maîtrise progressive",
+    "level": "C2",
+    "description": "Parcours original C2 en Español, structuré autour de cinq tâches communicatives distinctes : compréhension, interaction, production, médiation et précision linguistique. Brouillon pédagogique à faire relire par un enseignant avant publication.",
+    "lessons": [
+      [
+        "Elegir vocabulario con precisión",
+        "En el nivel más alto, la elección léxica depende de la connotación, las colocaciones y el grado de compromiso. «Sugiere» es menos contundente que «demuestra»; «plantea una duda» no equivale a «invalida». Elige términos que correspondan a la evidencia y al ámbito. Evita la falsa precisión y los sinónimos ornamentales que cambian el sentido.",
+        "Sustituye tres expresiones vagas de un informe por formulaciones precisas sin reforzar artificialmente las conclusiones.",
+        "«El resultado es interesante» puede convertirse en «el resultado es coherente con la hipótesis inicial». «Esto demuestra» puede reformularse como «estos datos respaldan la interpretación».",
+        "classroom"
+      ],
+      [
+        "Evaluar razonamientos complejos",
+        "El análisis crítico separa premisas explícitas, supuestos ocultos, inferencias y conclusiones. Un argumento puede estar bien construido y depender de una premisa discutible. Detecta cambios de significado, falsas alternativas y generalizaciones prematuras. Una refutación rigurosa cuestiona el paso más débil y reconoce los datos que siguen siendo válidos.",
+        "Evalúa: «Todo proyecto piloto exitoso debe ampliarse inmediatamente». Identifica el supuesto y un límite.",
+        "La afirmación supone que las condiciones del piloto se mantienen al ampliarlo. Los recursos, los participantes y las restricciones pueden cambiar. El éxito inicial justifica una evaluación más amplia, no una expansión automática.",
+        "classroom"
+      ],
+      [
+        "Sintetizar evidencia de varias fuentes",
+        "Una síntesis crítica compara la fiabilidad, el alcance y el método de las fuentes. Distingue mediciones, testimonios e interpretaciones; identifica posibles sesgos sin descartar automáticamente una fuente. Las diferencias pueden depender de periodos, muestras o definiciones. Ajusta la conclusión a la calidad y comparabilidad de la evidencia.",
+        "Concluye a partir de una encuesta local y un estudio nacional con resultados distintos.",
+        "Los resultados no son necesariamente incompatibles: la encuesta local describe un contexto concreto y el estudio nacional reúne situaciones diversas. Juntos sugieren una tendencia general, pero las decisiones locales requieren más datos del lugar.",
+        "classroom"
+      ],
+      [
+        "Controlar ritmo y énfasis retórico",
+        "El ritmo retórico depende de la longitud de las frases, las repeticiones y los contrastes. Una frase breve puede reforzar una conclusión; una oración más extensa permite desarrollar matices. Las estructuras paralelas ayudan a recordar, pero se vuelven mecánicas si se repiten demasiado. La retórica debe hacer visible el razonamiento.",
+        "Reescribe una conclusión con paralelismo moderado y una última frase contundente.",
+        "Una política duradera debe ser comprensible para la ciudadanía, viable para el personal y evaluable por los responsables. Sin evaluación, sigue siendo una intención.",
+        "classroom"
+      ],
+      [
+        "Reformular para otro destinatario",
+        "La reformulación avanzada conserva los supuestos pertinentes, el grado de certeza y las relaciones lógicas del texto original. Una paráfrasis no debe reforzar ni debilitar la afirmación sin motivo. Adapta el tono y la estructura al destinatario, pero conserva datos, reservas y responsabilidades. Revisa las referencias después de mover las frases.",
+        "Reformula una recomendación técnica para una persona responsable de tomar decisiones, manteniendo la cautela metodológica y el plazo.",
+        "Recomendamos un despliegue gradual el próximo trimestre, siempre que se confirme la estabilidad de los resultados en una muestra más amplia.",
+        "station"
+      ]
+    ]
+  }
+]
