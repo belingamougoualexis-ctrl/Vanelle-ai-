@@ -846,7 +846,7 @@ def my_progress(user=Depends(require_roles("student"))):
 def record_difficulty(payload:DifficultyIn,user=Depends(require_roles("student"))):
  if payload.lesson_id:
   with db_session() as db:
-   if not db.execute("SELECT id FROM lessons WHERE id=?",(payload.lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
+   if not db.execute("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE l.id=? AND c.published=1 AND c.review_status='approved'",(payload.lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
  # Provide a real rule-based explanation for the curated starter lessons; never pretend this is generative AI.
  with db_session() as db:
   cur=db.execute("INSERT INTO difficulties(student_id,lesson_id,topic,question,explanation) VALUES(?,?,?,?,?)",(user["id"],payload.lesson_id,payload.topic,payload.question,"Reprenons étape par étape : identifie d’abord le mot ou la règle qui te bloque, relis l’exemple de la leçon, puis essaie de reformuler avec tes propres mots. Cette difficulté est enregistrée pour tes révisions."))
