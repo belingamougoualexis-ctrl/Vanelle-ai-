@@ -226,9 +226,18 @@ function tile(title,body,tag='',actions=''){return '<article class="tile">'+(tag
 function button(label,onclick,secondary=false){return '<button class="'+(secondary?'secondary':'')+' smallbtn" onclick="'+onclick+'">'+esc(label)+'</button>'}
 function requireLogin(){if(!me){return panel('Connectez-vous pour continuer','Les données scolaires sont privées. Créez un compte ou connectez-vous dans le formulaire au-dessus.')}return ''}
 async function renderImmersiveWorld(c){
- c.innerHTML=panel('Immersive Worlds','Explore six interactive 3D environments to practise language in meaningful situations.','<div id="immersiveWorldMount"></div>');
- try{if(!window.LuckyImmersiveWorld){await import('/static/immersive-world.mjs')}window.LuckyImmersiveWorld.mount($('#immersiveWorldMount'))}
- catch(err){$('#immersiveWorldMount').textContent='Le moteur 3D n’a pas pu être chargé. Vérifie la connexion et la compatibilité WebGL.';console.error(err)}
+ c.innerHTML=panel('Immersive Worlds','Explore six interactive 3D environments. Ta progression est enregistrée dans ton compte lorsque tu termines une mission.','<div id="immersiveWorldMount"></div>');
+ try{
+  const progress=me?await api('/api/worlds/progress'):{items:[]};
+  if(!window.LuckyImmersiveWorld){await import('/static/immersive-world.mjs')}
+  window.LuckyImmersiveWorld.mount($('#immersiveWorldMount'),{
+   completed:progress.items.map(item=>item.scene_key),
+   onComplete:async key=>{
+    if(!me)throw new Error('Connecte-toi pour sauvegarder ta progression.');
+    await api('/api/worlds/'+encodeURIComponent(key)+'/progress',{method:'POST',body:JSON.stringify({})});
+   }
+  });
+ }catch(err){$('#immersiveWorldMount').textContent=err.message||'Le moteur 3D n’a pas pu être chargé. Vérifie la connexion et la compatibilité WebGL.';console.error(err)}
 }
 async function openWorldForLesson(sceneKey){
  await go('worlds');
