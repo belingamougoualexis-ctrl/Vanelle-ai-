@@ -833,13 +833,13 @@ def course_detail(course_id:int):
 @app.post("/api/lessons/{lesson_id}/progress")
 def update_progress(lesson_id:int,payload:ProgressIn,user=Depends(require_roles("student"))):
  with db_session() as db:
-  if not db.execute("SELECT id FROM lessons WHERE id=?",(lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
+  if not db.execute("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE l.id=? AND c.published=1 AND c.review_status='approved'",(lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
   db.execute("INSERT INTO lesson_progress(student_id,lesson_id,status,score,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(student_id,lesson_id) DO UPDATE SET status=excluded.status,score=excluded.score,updated_at=CURRENT_TIMESTAMP",(user["id"],lesson_id,payload.status,payload.score))
  return {"lesson_id":lesson_id,"status":payload.status,"score":payload.score}
 @app.get("/api/progress")
 def my_progress(user=Depends(require_roles("student"))):
  with db_session() as db:
-  rows=db.execute("SELECT p.lesson_id,l.title,c.title AS course,p.status,p.score,p.updated_at FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id JOIN courses c ON c.id=l.course_id WHERE p.student_id=? ORDER BY p.updated_at DESC",(user["id"],)).fetchall()
+  rows=db.execute("SELECT p.lesson_id,l.title,c.title AS course,p.status,p.score,p.updated_at FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id JOIN courses c ON c.id=l.course_id WHERE p.student_id=? AND c.published=1 AND c.review_status='approved' ORDER BY p.updated_at DESC",(user["id"],)).fetchall()
   difficulties=db.execute("SELECT topic,question,explanation,created_at FROM difficulties WHERE student_id=? ORDER BY created_at DESC LIMIT 50",(user["id"],)).fetchall()
  return {"lessons":[dict(r) for r in rows],"difficulties":[dict(r) for r in difficulties]}
 @app.post("/api/difficulties",status_code=201)
