@@ -26,8 +26,12 @@ Open `http://127.0.0.1:8000`. API documentation is at `http://127.0.0.1:8000/doc
 ## Docker — application + real local AI model
 
 ```bash
+cp .env.example .env
+# Edit .env: configure the SMTP provider, public HTTPS URL and first admin credentials.
 docker compose up --build
 ```
+
+On Windows PowerShell, use `Copy-Item .env.example .env`. Docker Compose reads `.env` automatically. Do not deploy with the example placeholders.
 
 The first start pulls the Ollama runtime and downloads the actual `qwen2.5:1.5b` model weights into the persistent `lucky-models` volume. This requires an Internet connection for the first download and enough disk/RAM; later starts reuse the downloaded model. The app connects to that local model service and falls back to original exercises only if model generation fails. The model is provisioned automatically by the packaged Docker setup rather than committed as a huge binary in Git. SQLite is used for development and the compose example. The database is persisted in a named volume. For public multi-user production, migrate to PostgreSQL and configure HTTPS, backups, secret storage, monitoring, rate limits, and a proper deployment proxy before exposing it to the Internet.
 
