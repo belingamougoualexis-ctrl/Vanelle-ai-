@@ -11,7 +11,7 @@ def client():
   with db_session() as db:
    db.execute("DELETE FROM audit_log"); db.execute("DELETE FROM email_verification_tokens"); db.execute("DELETE FROM password_reset_tokens"); db.execute("DELETE FROM auth_login_attempts"); db.execute("DELETE FROM messages"); db.execute("DELETE FROM submissions")
    db.execute("DELETE FROM assignments"); db.execute("DELETE FROM schedule"); db.execute("DELETE FROM announcements")
-   db.execute("DELETE FROM resources"); db.execute("DELETE FROM lesson_progress"); db.execute("DELETE FROM difficulties"); db.execute("DELETE FROM lessons"); db.execute("DELETE FROM courses")
+   db.execute("DELETE FROM resources"); db.execute("DELETE FROM lesson_progress"); db.execute("DELETE FROM difficulties"); db.execute("DELETE FROM learning_scenes"); db.execute("DELETE FROM lessons"); db.execute("DELETE FROM courses")
    db.execute("DELETE FROM exam_answers"); db.execute("DELETE FROM enrollments"); db.execute("DELETE FROM classes"); db.execute("DELETE FROM exam_attempts")
    db.execute("DELETE FROM grades"); db.execute("DELETE FROM sessions"); db.execute("DELETE FROM users")
   yield c
@@ -332,3 +332,4 @@ def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
         assert lessons == 24
         assert scenes == 24
         assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 24
+    assert len(client.get("/api/learning-scenes?language_code=fr").json()["items"]) == 8
