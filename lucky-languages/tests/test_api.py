@@ -313,3 +313,22 @@ def test_pwa_root_worker_and_vanelle_brand_icon_are_served(client):
  assert "Vanelle Academy" in icon.text
  assert client.get("/health").json()["service"] == "vanelle-academy-api"
 
+
+
+def test_original_a1_curriculum_seed_is_complete_and_idempotent(client):
+    from app.curriculum_seed import seed_curriculum
+    first = seed_curriculum()
+    second = seed_curriculum()
+    assert first["courses_created"] == 3
+    assert first["lessons_created"] == 24
+    assert second["courses_created"] == 0
+    assert second["lessons_created"] == 0
+    with db_session() as db:
+        courses = db.execute("SELECT language_code,title,review_status,published FROM courses ORDER BY language_code").fetchall()
+        lessons = db.execute("SELECT COUNT(*) AS n FROM lessons").fetchone()["n"]
+        scenes = db.execute("SELECT COUNT(*) AS n FROM learning_scenes").fetchone()["n"]
+        assert {row["language_code"] for row in courses} == {"en","es","fr"}
+        assert all(row["review_status"] == "draft" and row["published"] == 0 for row in courses)
+        assert lessons == 24
+        assert scenes == 24
+        assert db.execute("SELECT COUNT(DISTINCT exercise) AS n FROM lessons").fetchone()["n"] == 24
