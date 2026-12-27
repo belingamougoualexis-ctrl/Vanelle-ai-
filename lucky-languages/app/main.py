@@ -430,10 +430,14 @@ def init_db():
 @app.on_event("startup")
 def startup():
  init_db()
- # Ensure course tables exist before adding the complete CEFR learning paths.
+ # Create curriculum tables; courses remain hidden until an administrator reviews them.
  init_academy_tables()
- from .curriculum_expansion import seed_expanded_curriculum
- seed_expanded_curriculum(DB_PATH)
+ from .auth_hardening import initialize_auth_schema
+ from .curriculum_quality import initialize_curriculum_quality
+ initialize_auth_schema(DB_PATH)
+ initialize_curriculum_quality(DB_PATH)
+ from .curriculum_seed import seed_curriculum
+ seed_curriculum(DB_PATH)
  # Optional first-admin bootstrap: configure all three variables in the deployment environment.
  # No default credentials are created.
  admin_name=os.getenv("LUCKY_ADMIN_NAME")
@@ -476,13 +480,13 @@ def current_user(authorization:Optional[str]=Header(default=None)):
  if not authorization or not authorization.startswith("Bearer "): raise HTTPException(401,"Authentification requise")
  token=authorization[7:].strip()
  with db_session() as db:
-  row=db.execute("SELECT u.id,u.full_name,u.username,u.role,s.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?",(digest_token(token),)).fetchone()
+  row=db.execute("SELECT u.id,u.full_name,u.username,u.role,u.email_verified,s.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?",(digest_token(token),)).fetchone()
  if not row: raise HTTPException(401,"Session invalide")
  created=datetime.fromisoformat(row["created_at"]).replace(tzinfo=timezone.utc)
  if (datetime.now(timezone.utc)-created).total_seconds()>604800:
   with db_session() as db: db.execute("DELETE FROM sessions WHERE token_hash=?",(digest_token(token),))
   raise HTTPException(401,"Session expirée : reconnectez-vous")
- return {k:row[k] for k in ("id","full_name","username","role")}
+ return {k:row[k] for k in ("id","full_name","username","role","email_verified")}
 def require_roles(*roles):
  def guard(user=Depends(current_user)):
   if user["role"] not in roles: raise HTTPException(403,"Permission insuffisante")
@@ -497,28 +501,7 @@ def service_worker():
 def health(): return {"status":"ok","service":"vanelle-academy-api"}
 @app.get("/api/languages")
 def languages(): return {"items":LANGUAGES,"note":"Catalogue initial; les langues listées ne garantissent pas un cours complet vérifié."}
-@app.post("/api/auth/register",status_code=201)
-def register(payload:RegisterIn):
- with db_session() as db:
-  try:
-   cur=db.execute("INSERT INTO users(full_name,username,password_hash,role) VALUES(?,?,?,'student')",(payload.full_name.strip(),payload.username.lower(),password_hash(payload.password)))
-   uid=cur.lastrowid
-  except sqlite3.IntegrityError: raise HTTPException(409,"Nom d'utilisateur déjà utilisé")
-  token=secrets.token_urlsafe(32)
-  db.execute("INSERT INTO sessions(token_hash,user_id) VALUES(?,?)",(digest_token(token),uid))
- return {"access_token":token,"token_type":"bearer","expires_in":604800,"user":{"id":uid,"full_name":payload.full_name.strip(),"username":payload.username.lower(),"role":"student"}}
-@app.post("/api/auth/login")
-def login(payload:LoginIn):
- with db_session() as db:
-  row=db.execute("SELECT * FROM users WHERE username=?",(payload.username.lower(),)).fetchone()
-  if not row or not verify_password(payload.password,row["password_hash"]): raise HTTPException(401,"Identifiants incorrects")
-  token=secrets.token_urlsafe(32); db.execute("INSERT INTO sessions(token_hash,user_id) VALUES(?,?)",(digest_token(token),row["id"]))
- return {"access_token":token,"token_type":"bearer","user":{"id":row["id"],"full_name":row["full_name"],"username":row["username"],"role":row["role"]}}
-@app.post("/api/auth/logout")
-def logout(user=Depends(current_user),authorization:str=Header(...)):
- token=authorization[7:].strip()
- with db_session() as db: db.execute("DELETE FROM sessions WHERE token_hash=?",(digest_token(token),))
- return {"ok":True}
+# Authentication endpoints are provided by auth_hardening.py.
 @app.get("/api/me")
 def me(user=Depends(current_user)): return user
 @app.post("/api/admin/users/{user_id}/role")
@@ -597,6 +580,7 @@ def init_academy_tables():
   CREATE TABLE IF NOT EXISTS announcements(id INTEGER PRIMARY KEY,author_id INTEGER NOT NULL REFERENCES users(id),class_id INTEGER REFERENCES classes(id),title TEXT NOT NULL,body TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   CREATE TABLE IF NOT EXISTS difficulties(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id),lesson_id INTEGER REFERENCES lessons(id),topic TEXT NOT NULL,question TEXT NOT NULL,explanation TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   CREATE TABLE IF NOT EXISTS lesson_progress(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id),lesson_id INTEGER NOT NULL REFERENCES lessons(id),status TEXT NOT NULL DEFAULT 'started',score REAL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(student_id,lesson_id));
+  CREATE TABLE IF NOT EXISTS world_progress(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,scene_key TEXT NOT NULL CHECK(scene_key IN ('classroom','cafe','market','city','hotel','station')),completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(student_id,scene_key));
   CREATE TABLE IF NOT EXISTS exam_questions(id INTEGER PRIMARY KEY,language_code TEXT NOT NULL,question TEXT NOT NULL,options_json TEXT NOT NULL,correct_answer TEXT NOT NULL,explanation TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS exam_answers(id INTEGER PRIMARY KEY,attempt_id INTEGER NOT NULL REFERENCES exam_attempts(id) ON DELETE CASCADE,question_id INTEGER NOT NULL REFERENCES exam_questions(id),answer TEXT NOT NULL,UNIQUE(attempt_id,question_id));
   """)
@@ -627,7 +611,8 @@ def init_academy_tables():
   for code,q,opts,correct,explain in starter_questions:
    if not db.execute("SELECT id FROM exam_questions WHERE language_code=? AND question=?",(code,q)).fetchone():
     db.execute("INSERT INTO exam_questions(language_code,question,options_json,correct_answer,explanation) VALUES(?,?,?,?,?)",(code,q,json.dumps(opts,ensure_ascii=False),correct,explain))
-  for code,title,level,desc,lessons in starters:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    row=db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone()
    if not row:
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
@@ -698,7 +683,8 @@ def init_academy_tables():
     ("Recursos retóricos","La anáfora repite palabras al inicio de varias frases para crear ritmo o énfasis.","¿Cómo se llama esa repetición inicial? (anáfora/hipérbole)","anáfora"),
     ("Edición de estilo","La revisión avanzada elimina ambigüedades y adapta el tono al propósito y al lector.","¿Qué mejora la precisión? (un término específico/una frase vaga)","un término específico")]),
   ]
-  for code,title,level,desc,lessons in advanced_tracks:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    if not db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone():
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
     for i,(lt,body,exercise,answer) in enumerate(lessons,1):
@@ -734,7 +720,8 @@ def init_academy_tables():
     ("Saluer","Здравствуйте est une salutation polie; привет est plus familier. Спасибо signifie merci.","Что значит Спасибо? (merci/bonjour)","merci"),
     ("Se présenter","Я студент / Я студентка signifie « je suis étudiant / étudiante ». Я signifie je.","Я signifie… (je/tu)","je")])
   ]
-  for code,title,level,desc,lessons in additional_tracks:
+  # Legacy template set retained for reference only; never publish generated filler.
+  for code,title,level,desc,lessons in ():
    if not db.execute("SELECT id FROM courses WHERE language_code=? AND level=?",(code,level)).fetchone():
     cid=db.execute("INSERT INTO courses(language_code,title,level,description) VALUES(?,?,?,?)",(code,title,level,desc)).lastrowid
     for i,(lt,body,exercise,answer) in enumerate(lessons,1):
@@ -837,35 +824,65 @@ def is_class_member(db,class_id,user):
 @app.get("/api/courses")
 def list_courses(language_code:Optional[str]=None,level:Optional[str]=None):
  with db_session() as db:
-  sql="SELECT * FROM courses WHERE published=1"; args=[]
+  sql="SELECT * FROM courses WHERE published=1 AND review_status='approved'"; args=[]
   if language_code: sql+=" AND language_code=?"; args.append(language_code)
   if level: sql+=" AND level=?"; args.append(level)
   rows=db.execute(sql+" ORDER BY language_code,level",args).fetchall()
  return {"items":[dict(r) for r in rows]}
+@app.get("/api/learning-scenes")
+def list_learning_scenes(language_code:Optional[str]=None,level:Optional[str]=None):
+ with db_session() as db:
+  sql="SELECT s.id,s.scene_key,s.scene_name,s.mission,c.id AS course_id,c.language_code,c.title AS course_title,l.id AS lesson_id,l.title AS lesson_title,l.position FROM learning_scenes s JOIN courses c ON c.id=s.course_id JOIN lessons l ON l.id=s.lesson_id WHERE c.review_status<>'rejected'"
+  args=[]
+  if language_code:
+   sql+=" AND c.language_code=?"; args.append(language_code.lower())
+  if level:
+   sql+=" AND c.level=?"; args.append(level.upper())
+  rows=db.execute(sql+" ORDER BY c.language_code,c.id,l.position",args).fetchall()
+ return {"items":[dict(r) for r in rows],"note":"Les scènes sont des environnements de pratique associés aux leçons; elles ne remplacent pas les validations pédagogiques."}
+@app.get("/api/worlds/progress")
+def list_world_progress(user=Depends(require_roles("student","teacher","admin"))):
+ with db_session() as db:
+  rows=db.execute("SELECT scene_key,completed_at FROM world_progress WHERE student_id=? ORDER BY completed_at DESC",(user["id"],)).fetchall()
+ return {"items":[dict(row) for row in rows]}
+
+@app.post("/api/worlds/{scene_key}/progress")
+def complete_world_progress(scene_key:str,user=Depends(require_roles("student","teacher","admin"))):
+ allowed={"classroom","cafe","market","city","hotel","station"}
+ if scene_key not in allowed: raise HTTPException(404,"Environnement introuvable")
+ with db_session() as db:
+  db.execute("""INSERT INTO world_progress(student_id,scene_key,completed_at)
+                VALUES(?,?,CURRENT_TIMESTAMP)
+                ON CONFLICT(student_id,scene_key) DO UPDATE SET completed_at=CURRENT_TIMESTAMP""",
+             (user["id"],scene_key))
+  row=db.execute("SELECT scene_key,completed_at FROM world_progress WHERE student_id=? AND scene_key=?",
+                 (user["id"],scene_key)).fetchone()
+ return {"saved":True,"item":dict(row)}
+
 @app.get("/api/courses/{course_id}")
 def course_detail(course_id:int):
  with db_session() as db:
-  course=db.execute("SELECT * FROM courses WHERE id=? AND published=1",(course_id,)).fetchone()
+  course=db.execute("SELECT * FROM courses WHERE id=? AND published=1 AND review_status='approved'",(course_id,)).fetchone()
   if not course: raise HTTPException(404,"Cours introuvable")
   lessons=db.execute("SELECT id,title,body,exercise,answer,position FROM lessons WHERE course_id=? ORDER BY position",(course_id,)).fetchall()
  return {"course":dict(course),"lessons":[dict(x) for x in lessons]}
 @app.post("/api/lessons/{lesson_id}/progress")
 def update_progress(lesson_id:int,payload:ProgressIn,user=Depends(require_roles("student"))):
  with db_session() as db:
-  if not db.execute("SELECT id FROM lessons WHERE id=?",(lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
+  if not db.execute("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE l.id=? AND c.published=1 AND c.review_status='approved'",(lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
   db.execute("INSERT INTO lesson_progress(student_id,lesson_id,status,score,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(student_id,lesson_id) DO UPDATE SET status=excluded.status,score=excluded.score,updated_at=CURRENT_TIMESTAMP",(user["id"],lesson_id,payload.status,payload.score))
  return {"lesson_id":lesson_id,"status":payload.status,"score":payload.score}
 @app.get("/api/progress")
 def my_progress(user=Depends(require_roles("student"))):
  with db_session() as db:
-  rows=db.execute("SELECT p.lesson_id,l.title,c.title AS course,p.status,p.score,p.updated_at FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id JOIN courses c ON c.id=l.course_id WHERE p.student_id=? ORDER BY p.updated_at DESC",(user["id"],)).fetchall()
+  rows=db.execute("SELECT p.lesson_id,l.title,c.title AS course,p.status,p.score,p.updated_at FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id JOIN courses c ON c.id=l.course_id WHERE p.student_id=? AND c.published=1 AND c.review_status='approved' ORDER BY p.updated_at DESC",(user["id"],)).fetchall()
   difficulties=db.execute("SELECT topic,question,explanation,created_at FROM difficulties WHERE student_id=? ORDER BY created_at DESC LIMIT 50",(user["id"],)).fetchall()
  return {"lessons":[dict(r) for r in rows],"difficulties":[dict(r) for r in difficulties]}
 @app.post("/api/difficulties",status_code=201)
 def record_difficulty(payload:DifficultyIn,user=Depends(require_roles("student"))):
  if payload.lesson_id:
   with db_session() as db:
-   if not db.execute("SELECT id FROM lessons WHERE id=?",(payload.lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
+   if not db.execute("SELECT l.id FROM lessons l JOIN courses c ON c.id=l.course_id WHERE l.id=? AND c.published=1 AND c.review_status='approved'",(payload.lesson_id,)).fetchone(): raise HTTPException(404,"Leçon introuvable")
  # Provide a real rule-based explanation for the curated starter lessons; never pretend this is generative AI.
  with db_session() as db:
   cur=db.execute("INSERT INTO difficulties(student_id,lesson_id,topic,question,explanation) VALUES(?,?,?,?,?)",(user["id"],payload.lesson_id,payload.topic,payload.question,"Reprenons étape par étape : identifie d’abord le mot ou la règle qui te bloque, relis l’exemple de la leçon, puis essaie de reformuler avec tes propres mots. Cette difficulté est enregistrée pour tes révisions."))
@@ -1127,3 +1144,8 @@ def service_worker():
 # Adaptive language exercises and source-aware exam preparation.
 from .pedagogy import router as pedagogy_router
 app.include_router(pedagogy_router)
+
+from .auth_hardening import router as auth_hardening_router
+from .curriculum_quality import router as curriculum_quality_router
+app.include_router(auth_hardening_router)
+app.include_router(curriculum_quality_router)

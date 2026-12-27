@@ -116,120 +116,124 @@ def _level_rank(level: str) -> int:
     return {"A1":1,"A2":2,"B1":3,"B2":4,"C1":5,"C2":6,"beginner":1,"primary":1,"secondary":2,"be_pc":2}.get(level.lower(),1)
 
 def _local_ai(req: GenerateRequest) -> list[dict[str, Any]] | None:
+    """Ask Ollama for original questions; retry invalid JSON/schema output before offline fallback."""
     endpoint = os.getenv("LUCKY_OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
     model = os.getenv("LUCKY_PEDAGOGY_MODEL", "qwen2.5:1.5b")
-    method = LANGUAGE_METHODS.get(req.language_code, {"name":req.language_code, "method":"Progressive vocabulary and sentence practice."})
-    system = ("You are LinguaBloom Academy's careful language teacher and assessment author. "
-              "Generate original educational questions only; never claim they are official exam questions. "
-              "Match the requested level, use valid answers, include one concise explanation, and return ONLY a valid JSON object containing a questions array. "
-              "Each object must have question, options (3 or 4 strings), answer (exactly one option), explanation, skill. "
-              "For Chinese use actual Chinese characters and include character, pinyin, meaning, and writing_prompt when relevant. "
-              "Never invent an external citation. If uncertain, use simple reliable material.")
-    prompt = {"system_role":system,"target_language":method["name"],"level":req.level,"skill":req.skill,
-              "topic":req.topic,"learner_language":req.learner_language,"language_method":method["method"],
-              "learner_difficulties":req.wrong_answers,"count":req.count}
-    question_properties = {
-        "question":{"type":"string"},
-        "options":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":4},
-        "answer":{"type":"string"},
-        "explanation":{"type":"string"},
-        "skill":{"type":"string"},
+    method = LANGUAGE_METHODS.get(req.language_code, {"name": req.language_code, "method": "Progressive vocabulary and sentence practice."})
+    output_language = {
+        "fr": "French. Write the question, all options, answer and explanation entirely in French.",
+        "en": "English. Write the question, all options, answer and explanation entirely in English.",
+        "es": "Spanish. Write the question, all options, answer and explanation entirely in Spanish.",
+        "de": "German. Write the question, all options, answer and explanation entirely in German.",
+        "pt": "Portuguese. Write the question, all options, answer and explanation entirely in Portuguese.",
+        "zh": "Simplified Chinese. Use natural Chinese characters and include accurate pinyin and meaning.",
+        "ja": "Japanese. Use natural Japanese writing.",
+        "ko": "Korean. Use natural Korean and Hangul.",
+        "ar": "Arabic. Use natural Arabic script, right-to-left.",
+        "ru": "Russian. Use natural Russian and Cyrillic.",
+    }.get(req.language_code, method["name"])
+    prompt = {
+        "role": "You are a careful professional language teacher and original assessment author.",
+        "target_language": method["name"],
+        "mandatory_output_language": output_language,
+        "learner_language": req.learner_language,
+        "level": req.level,
+        "skill": req.skill,
+        "topic": req.topic,
+        "method": method["method"],
+        "learner_difficulties": req.wrong_answers,
+        "count": req.count,
+        "requirements": [
+            "Create original questions; never claim they are official exam questions.",
+            "Match the CEFR level and the requested skill and topic.",
+            "Return one JSON object with a questions array and no markdown.",
+            "Each question needs question, options (3 or 4 short strings), answer (exactly one option), explanation and skill.",
+            "Use natural, correct target-language grammar and spelling.",
+            "For Mandarin, include pinyin and meaning; do not invent character stroke data.",
+            "Do not translate the target-language question into the learner language.",
+        ],
     }
-    question_required = ["question","options","answer","explanation","skill"]
-    if req.language_code == "zh":
-        question_properties.update({
-            "character":{"type":"string"},
-            "pinyin":{"type":"string"},
-            "meaning":{"type":"string"},
-            "writing_prompt":{"type":"string"},
-        })
-        question_required.extend(["pinyin","meaning"])
-    response_schema = {"type":"object","properties":{"questions":{"type":"array","items":{"type":"object","properties":question_properties,"required":question_required},"minItems":1,"maxItems":req.count}},"required":["questions"]}
-    # Small local models can occasionally truncate a JSON string. Retry once with
-    # a shorter instruction and a larger output budget before using offline content.
-    prompt["output_instruction"] = "Return one concise question in the required JSON schema. Keep strings short. No markdown."
-    parsed = None
-    try:
-        for attempt in range(2):
-            attempt_prompt = dict(prompt)
-            output_format = response_schema
-            if attempt:
-                output_format = "json"
-                attempt_prompt["output_instruction"] = (
-                    "Retry: output valid complete JSON only, with no markdown or commentary. "
-                    "Return an object containing a questions array with exactly one question object. "
-                    "The object must have question, options (three short strings), answer (exactly one option), "
-                    "explanation, skill. For Mandarin also include character, pinyin, meaning, and writing_prompt. "
-                    "Keep every string short and escape quotation marks correctly."
-                )
-            payload = json.dumps({
-                "model":model,
-                "prompt":json.dumps(attempt_prompt,ensure_ascii=False),
-                "stream":False,
-                "format":output_format,
-                "options":{"num_predict":1024 if attempt else 512,"temperature":0.0},
-            },ensure_ascii=False).encode()
-            request = urllib.request.Request(endpoint,data=payload,headers={"Content-Type":"application/json"},method="POST")
-            try:
-                with urllib.request.urlopen(request, timeout=180) as response:
-                    data=json.loads(response.read().decode())
-                raw=data.get("response","[]")
-                # Ollama JSON mode may return an array, an object containing questions,
-                # or a single question object.
-                if isinstance(raw, (dict, list)):
-                    parsed=raw
-                else:
-                    raw=str(raw).strip()
-                    if raw.startswith("```"):
-                        raw=raw.split("\n",1)[-1]
-                        if raw.endswith("```"):
-                            raw=raw[:-3].strip()
-                    parsed=json.loads(raw)
-                break
-            except json.JSONDecodeError:
-                if attempt:
-                    raise
-                logger.warning("Local model returned incomplete JSON for %s; retrying once", req.language_code)
-        if parsed is None:
-            return None
-        if isinstance(parsed,dict):
-            if isinstance(parsed.get("questions"),list):
-                parsed=parsed["questions"]
-            elif parsed.get("question"):
-                parsed=[parsed]
+    for attempt in range(3):
+        attempt_prompt = dict(prompt)
+        if attempt:
+            attempt_prompt["repair_instruction"] = (
+                "The previous response did not satisfy the required question schema. "
+                "Try again. Return a complete JSON object with a non-empty questions array. "
+                "Ensure options is a list of at least three strings and answer exactly matches one option. "
+                f"Use {output_language}"
+            )
+        payload = json.dumps({
+            "model": model,
+            "prompt": json.dumps(attempt_prompt, ensure_ascii=False),
+            "stream": False,
+            "format": "json",
+            "options": {"num_predict": 1536, "temperature": 0.0},
+        }, ensure_ascii=False).encode()
+        request = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                data = json.loads(response.read().decode())
+            raw = data.get("response", "")
+            if isinstance(raw, (dict, list)):
+                parsed = raw
             else:
-                parsed=[]
-        if not isinstance(parsed,list): return None
-        valid=[]
-        for item in parsed[:req.count]:
-            if not isinstance(item,dict): continue
-            q=str(item.get("question","")).strip()
-            opts=item.get("options",[])
-            ans=str(item.get("answer","")).strip()
-            if isinstance(opts, str):
-                opts=[part.strip() for part in opts.split("|") if part.strip()]
-            if not isinstance(opts,list):
+                raw = str(raw).strip()
+                if raw.startswith("```"):
+                    raw = raw.split("\n", 1)[-1]
+                    if raw.endswith("```"):
+                        raw = raw[:-3].strip()
+                parsed = json.loads(raw)
+        except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError, TimeoutError) as exc:
+            logger.warning("Local model attempt %s failed for %s (%s)", attempt + 1, req.language_code, type(exc).__name__)
+            continue
+
+        if isinstance(parsed, dict):
+            if isinstance(parsed.get("questions"), list):
+                candidates = parsed["questions"]
+            elif parsed.get("question"):
+                candidates = [parsed]
+            else:
+                candidates = []
+        elif isinstance(parsed, list):
+            candidates = parsed
+        else:
+            candidates = []
+
+        valid: list[dict[str, Any]] = []
+        for item in candidates[:req.count]:
+            if not isinstance(item, dict):
                 continue
-            opts=[str(option).strip() for option in opts if str(option).strip()]
-            # Repair minor answer casing/whitespace mismatches, but never invent an answer.
-            matching=next((option for option in opts if option.casefold()==ans.casefold()),None)
+            question = str(item.get("question", "")).strip()
+            options = item.get("options", item.get("choices", []))
+            answer = str(item.get("answer", item.get("correct_answer", ""))).strip()
+            if isinstance(options, str):
+                options = [part.strip() for part in options.split("|") if part.strip()]
+            if not isinstance(options, list):
+                continue
+            options = [str(option).strip() for option in options if str(option).strip()]
+            matching = next((option for option in options if option.casefold() == answer.casefold()), None)
             if matching:
-                ans=matching
-            if q and 2 <= len(opts) <= 5 and ans in opts:
-                item.update({"question":q,"options":opts,"answer":ans,
-                             "explanation":str(item.get("explanation","")).strip() or "Relis la règle et explique pourquoi cette réponse convient.",
-                             "skill":str(item.get("skill") or req.skill),
-                             "source":"ai_generated_unverified"})
-                if req.language_code=="zh" and not all(item.get(k) for k in ("pinyin","meaning")):
-                    continue
-                valid.append(item)
-        if not valid:
-            logger.warning("Local model %s returned no schema-valid questions for language=%s level=%s", model, req.language_code, req.level)
-            return None
-        return valid
-    except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError, TimeoutError) as exc:
-        logger.warning("Local model request/parse failed (%s): %s", type(exc).__name__, exc)
-        return None
+                answer = matching
+            explanation = str(item.get("explanation", "")).strip()
+            if not question or not (3 <= len(options) <= 5) or answer not in options or not explanation:
+                continue
+            normalized = dict(item)
+            normalized.update({
+                "question": question,
+                "options": options,
+                "answer": answer,
+                "explanation": explanation,
+                "skill": str(item.get("skill") or req.skill),
+                "source": "ai_generated_unverified",
+            })
+            if req.language_code == "zh" and not all(normalized.get(key) for key in ("pinyin", "meaning")):
+                continue
+            valid.append(normalized)
+        if valid:
+            return valid
+        logger.warning("Local model attempt %s returned no schema-valid questions for language=%s level=%s; response preview=%r",
+                       attempt + 1, req.language_code, req.level, str(data.get("response", ""))[:300])
+    return None
 
 def generate_questions(req: GenerateRequest) -> dict[str, Any]:
     code=req.language_code.lower()
