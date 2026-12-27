@@ -18,6 +18,9 @@ jobs:
     defaults:
       run:
         working-directory: academy-platform/backend
+    env:
+      DATABASE_URL: sqlite:///./ci.db
+      JWT_SECRET: ci-only-secret-that-is-long-enough-for-tests-123456
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +30,5 @@ jobs:
           cache-dependency-path: academy-platform/backend/requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m compileall -q app migrations
+      - run: alembic upgrade head
       - run: pytest -q
-        env:
-          DATABASE_URL: sqlite:///./ci.db
-          JWT_SECRET: ci-only-secret-that-is-long-enough-for-tests-123456
